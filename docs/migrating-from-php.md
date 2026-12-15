@@ -62,16 +62,42 @@ let _app = Application::configure()
 
 ## Deliberate differences from PHP
 
-Every diverged row in [`parity.toml`](../parity.toml) is listed below:
+| Ability | Rust behavior |
+| --- | --- |
+| `headers.ordering_and_filtering` | All string headers preserve explicit `"0"` values. Use an empty string or `None` to omit a header. |
+| `headers.send` | Apply the ordered map from `SecureHeaders::headers()` or `headers_with_nonces()` to your response, or use `SecureHeadersMiddleware`. |
+| `header.x_xss_protection` | Setting `x-xss-protection` to `"0"` emits `X-XSS-Protection: 0`. |
+| `csp.hashes` | Unknown algorithms and malformed or non-canonical base64 fail with `InvalidHeaderValue`. Use `sha256`, `sha384`, or `sha512` with canonical base64. Identical hashes are deduplicated. |
+| `csp.nonces` | Malformed or non-canonical base64 fails with `InvalidHeaderValue`. Identical nonces are deduplicated. |
+| `csp.allow` | Raw sources reject single quotes, non-ASCII bytes, and directive separators. Use typed fields for keywords, hashes, and nonces. Identical normalized sources are deduplicated. |
+| `csp.trusted_types` | Use `*` or a policy name made of ASCII letters, digits, and `#=_/@.%-`. Set `none` and `allow-duplicates` through their flags. |
+| `provider.publish_config` | Set a typed section, supply a JSON file via `SECURE_HEADERS_CONFIG_FILE`, or set environment overrides. |
+| `provider.lumen_support` | Register `SecureHeadersServiceProvider` on `Application::configure()`. |
 
-1. **`headers.send` (`SecureHeaders::send()`):** Rust servers do not use PHP's process-global `header()` SAPI. Use `SecureHeadersMiddleware` on Laravel routes, or call `SecureHeaders::headers()` / `headers_with_nonces()` and copy the returned entries onto your HTTP response.
-2. **`header.x_xss_protection` (`x-xss-protection: "0"`):** Setting `x-xss-protection` to `"0"` emits `X-XSS-Protection: 0`. Only an empty string (`""`) or `None` omits the header.
-3. **`provider.publish_config` (`vendor:publish`):** Laravel for Rust configures packages through typed `Section` structs, JSON config files (`SECURE_HEADERS_CONFIG_FILE`), and environment variables rather than publishing a PHP config file.
-4. **`provider.lumen_support` (`bootLumen()`):** Laravel for Rust has no separate Lumen framework. Register `SecureHeadersServiceProvider` on `Application::configure()`.
+See the fixture and test references in [the parity matrix](../parity.toml).
 
 ## Migration pitfalls
 
-- **Request-scoped nonces:** PHP stores nonces in a process-global static array cleared on destruction. In async Rust, `SecureHeadersMiddleware` scopes a fresh `NonceStore` per request. Calling `csp_nonce()` outside the middleware fails with `AdapterError::MissingRequestNonceScope` instead of leaking nonces across requests.
-- **Spawned tasks:** If a handler spawns a background task with `tokio::spawn` to render a template, pass `CspNonces` or wrap the spawned future in `scope_nonces(nonces.store().clone(), ...)` so `csp_nonce()` resolves inside that task.
+`SecureHeadersMiddleware` scopes a fresh `NonceStore` per request. `SecureHeaders::headers_with_nonces()` uses that store for `script-src` and `style-src`. Calling `csp_nonce()` without an active nonce scope returns `AdapterError::MissingRequestNonceScope`.
+
+When spawning a Tokio task, clone the `CspNonces` request extension and scope the future explicitly. Await the task before returning the response so its nonce is included in the CSP header.
+
+```rust
+use laravel::http::Request;
+use laravel_rust_secure_headers::{CspNonces, csp_nonce_script};
+
+async fn render(request: Request) -> laravel::Result<String> {
+    let Some(nonces) = request.extension::<CspNonces>().cloned() else {
+        return Err(laravel_rust_secure_headers::AdapterError::MissingRequestNonceScope.into());
+    };
+    let nonce = tokio::spawn(async move {
+        nonces.scope(async { csp_nonce_script() }).await
+    })
+    .await??;
+
+    Ok(format!(r#"<script nonce="{nonce}"></script>"#))
+}
+```
+
 - **JSON config keys:** Convert `config/secure-headers.php` to JSON (`php -r 'echo json_encode(require "config/secure-headers.php", JSON_PRETTY_PRINT);'`) and point `SECURE_HEADERS_CONFIG_FILE` at it. Both `x-powered-by` and the legacy `x-power-by` key are accepted.
 - **Strict input validation:** Header values containing ASCII control bytes (`\r`, `\n`, `\0`) or CSP directive separators (`;`, `,`, whitespace inside single tokens) return `SecureHeadersError::InvalidHeaderValue` at boot or serialization time instead of being emitted.

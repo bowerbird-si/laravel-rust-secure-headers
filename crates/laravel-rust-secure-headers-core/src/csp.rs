@@ -299,7 +299,7 @@ impl<'a> ContentSecurityPolicyBuilder<'a> {
         Self { config, nonces: None }
     }
 
-    /// Include per-request script and style nonces, as PHP `SecureHeaders::csp` does.
+    /// Replace configured `script-src` and `style-src` nonces with the request store, as PHP does.
     #[must_use]
     pub fn with_nonces(mut self, nonces: &'a NonceStore) -> Self {
         self.nonces = Some(nonces);
@@ -314,14 +314,14 @@ impl<'a> ContentSecurityPolicyBuilder<'a> {
         let mut sections = Vec::new();
 
         for (name, directive) in &config.directives {
-            header_text(header, "directive name", name)?;
+            csp_text(header, "directive name", name)?;
             if !DIRECTIVES.contains(&name.as_str()) {
                 continue;
             }
-            let nonces: &[String] = match name.as_str() {
-                "script-src" => &script,
-                "style-src" => &style,
-                _ => &[],
+            let nonces = match name.as_str() {
+                "script-src" => self.nonces.map(|_| script.as_slice()),
+                "style-src" => self.nonces.map(|_| style.as_slice()),
+                _ => None,
             };
             let sources = directive_sources(header, directive, nonces)?;
             if !sources.is_empty() {
@@ -330,14 +330,14 @@ impl<'a> ContentSecurityPolicyBuilder<'a> {
         }
         for (name, nonces) in [("script-src", script), ("style-src", style)] {
             if !nonces.is_empty() && !config.directives.contains_key(name) {
-                let sources = directive_sources(header, &CspDirective::default(), &nonces)?;
+                let sources = directive_sources(header, &CspDirective::default(), Some(&nonces))?;
                 sections.push(format!("{name} {sources}"));
             }
         }
 
         let mut sandbox = vec!["sandbox"];
         for (name, &enabled) in &config.sandbox.flags {
-            header_text(header, "sandbox flag", name)?;
+            csp_text(header, "sandbox flag", name)?;
             if enabled && SANDBOX_FLAGS.contains(&name.as_str()) {
                 sandbox.push(name);
             }
@@ -352,9 +352,15 @@ impl<'a> ContentSecurityPolicyBuilder<'a> {
         let mut policies = vec!["trusted-types"];
         for policy in &config.trusted_types.policies {
             let policy = csp_token(header, "trusted-types.policies", policy, true)?;
-            if !policy.is_empty() {
-                policies.push(policy);
+            if policy != "*"
+                && (policy.is_empty()
+                    || !policy
+                        .bytes()
+                        .all(|byte| byte.is_ascii_alphanumeric() || b"#=_/@.%-".contains(&byte)))
+            {
+                return Err(invalid(header, "trusted-types.policies"));
             }
+            policies.push(policy);
         }
         if config.trusted_types.enable {
             if config.trusted_types.none {
@@ -394,13 +400,20 @@ impl<'a> ContentSecurityPolicyBuilder<'a> {
     }
 }
 
+fn csp_text(header: &'static str, field: &'static str, value: &str) -> Result<(), SecureHeadersError> {
+    if !value.is_ascii() {
+        return Err(invalid(header, field));
+    }
+    header_text(header, field, value)
+}
+
 fn csp_token<'a>(
     header: &'static str,
     field: &'static str,
     value: &'a str,
     trim: bool,
 ) -> Result<&'a str, SecureHeadersError> {
-    header_text(header, field, value)?;
+    csp_text(header, field, value)?;
     let value = if trim { value.trim_matches(' ') } else { value };
     no_spaces(header, field, value)?;
     if value.contains([';', ',']) {
@@ -412,11 +425,11 @@ fn csp_token<'a>(
 fn directive_sources(
     header: &'static str,
     directive: &CspDirective,
-    request_nonces: &[String],
+    request_nonces: Option<&[String]>,
 ) -> Result<String, SecureHeadersError> {
     let mut tokens = IndexSet::new();
     for (name, &enabled) in &directive.keywords {
-        header_text(header, "keyword", name)?;
+        csp_text(header, "keyword", name)?;
         if enabled && KEYWORDS.contains(&name.as_str()) {
             tokens.insert(format!("'{name}'"));
         }
@@ -433,24 +446,30 @@ fn directive_sources(
         }
     }
     for (algorithm, hashes) in &directive.hashes {
-        header_text(header, "hash algorithm", algorithm)?;
+        if !matches!(algorithm.as_str(), "sha256" | "sha384" | "sha512") {
+            return Err(invalid(header, "hash algorithm"));
+        }
         for hash in hashes {
-            header_text(header, "hashes", hash)?;
-            let hash = hash.trim_matches(' ');
-            if matches!(algorithm.as_str(), "sha256" | "sha384" | "sha512") && base64(hash) {
-                tokens.insert(format!("'{algorithm}-{hash}'"));
+            if !base64(hash) {
+                return Err(invalid(header, "hashes"));
             }
+            tokens.insert(format!("'{algorithm}-{hash}'"));
         }
     }
-    for nonce in directive.nonces.iter().chain(request_nonces) {
-        header_text(header, "nonces", nonce)?;
-        let nonce = nonce.trim_matches(' ');
-        if base64(nonce) {
-            tokens.insert(format!("'nonce-{nonce}'"));
+    for nonce in &directive.nonces {
+        if !base64(nonce) {
+            return Err(invalid(header, "nonces"));
         }
+    }
+    // NonceStore validates nonces when they are registered.
+    for nonce in request_nonces.unwrap_or(&directive.nonces) {
+        tokens.insert(format!("'nonce-{nonce}'"));
     }
     for source in &directive.allow {
         let source = csp_token(header, "allow", source, false)?;
+        if source.contains('\'') {
+            return Err(invalid(header, "allow"));
+        }
         if !source.is_empty() {
             tokens.insert(source.into());
         }

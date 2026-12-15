@@ -22,10 +22,10 @@ pub use config::SecureHeadersSection;
 pub use laravel_rust_secure_headers_core::{
     ClearSiteDataBuilder, ClearSiteDataConfig, ContentSecurityPolicyBuilder, CspConfig, CspDirective,
     CsprngNonceGenerator, ExpectCertificateTransparencyBuilder, ExpectCtConfig, FixedNonceGenerator,
-    FnNonceGenerator, Headers, HstsConfig, NelConfig, NonceGenerator, NonceStore, NonceTarget,
-    PermissionDirective, PermissionsPolicyBuilder, PermissionsPolicyConfig, RequireTrustedTypesForConfig,
-    SandboxConfig, SecureHeaders, SecureHeadersConfig, SecureHeadersError, StrictTransportSecurityBuilder,
-    TrustedTypesConfig,
+    FnNonceGenerator, Headers, HstsConfig, MAX_CONFIG_FILE_BYTES, NelConfig, NonceGenerator, NonceStore,
+    NonceTarget, PermissionDirective, PermissionsPolicyBuilder, PermissionsPolicyConfig,
+    RequireTrustedTypesForConfig, SandboxConfig, SecureHeaders, SecureHeadersConfig, SecureHeadersError,
+    StrictTransportSecurityBuilder, TrustedTypesConfig,
 };
 pub use middleware::SecureHeadersMiddleware;
 pub use nonces::{CspNonces, csp_nonce, csp_nonce_script, csp_nonce_style, remove_csp_nonce, scope_nonces};

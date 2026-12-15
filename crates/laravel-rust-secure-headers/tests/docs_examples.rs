@@ -5,11 +5,12 @@
 use laravel::axum::http::header::{HeaderName, HeaderValue};
 use laravel::axum::response::{IntoResponse, Response};
 use laravel::foundation::Application;
+use laravel::http::Request;
 use laravel::testing::MakesHttpRequests;
 use laravel_rust_secure_headers::{
-    CspDirective, FixedNonceGenerator, NonceStore, NonceTarget, SecureHeaders, SecureHeadersConfig,
-    SecureHeadersError, SecureHeadersMiddleware, SecureHeadersSection, SecureHeadersServiceProvider,
-    csp_nonce_script, csp_nonce_style,
+    AdapterError, CspDirective, CspNonces, FixedNonceGenerator, NonceStore, NonceTarget, SecureHeaders,
+    SecureHeadersConfig, SecureHeadersError, SecureHeadersMiddleware, SecureHeadersSection,
+    SecureHeadersServiceProvider, csp_nonce_script, csp_nonce_style,
 };
 
 #[test]
@@ -21,6 +22,10 @@ fn cookbook_hsts_preload_verification_compiles_and_passes() -> Result<(), Secure
     config.hsts.preload = true;
 
     config.hsts.validate_preload()?;
+    config.hsts.enable = false;
+    assert!(config.hsts.is_preload_eligible());
+    config.hsts.enable = true;
+
     let serializer = SecureHeaders::new(config);
     assert_eq!(
         serializer.headers()?["Strict-Transport-Security"],
@@ -51,8 +56,8 @@ async fn cookbook_preserve_existing_and_handler_nonces_work_end_to_end() {
     async fn embed_widget() -> Response {
         let mut response = "<div>widget</div>".into_response();
         response.headers_mut().insert(
-            HeaderName::from_static("x-frame-options"),
-            HeaderValue::from_static("ALLOW-FROM https://partner.example.test"),
+            HeaderName::from_static("content-security-policy"),
+            HeaderValue::from_static("frame-ancestors 'self' https://partner.example.test"),
         );
         response
     }
@@ -100,8 +105,8 @@ async fn cookbook_preserve_existing_and_handler_nonces_work_end_to_end() {
     let widget = app.get("/widget").await;
     widget.assert_ok();
     assert_eq!(
-        widget.header("x-frame-options"),
-        Some("ALLOW-FROM https://partner.example.test")
+        widget.header("content-security-policy"),
+        Some("frame-ancestors 'self' https://partner.example.test")
     );
     assert_eq!(widget.header("x-content-type-options"), Some("nosniff"));
 
@@ -113,5 +118,51 @@ async fn cookbook_preserve_existing_and_handler_nonces_work_end_to_end() {
         Some(
             "base-uri 'self'; object-src 'none'; script-src 'strict-dynamic' 'nonce-dGVzdA=='; style-src 'nonce-dGVzdA=='"
         )
+    );
+}
+
+#[tokio::test]
+async fn spawned_task_scopes_the_request_nonces() {
+    async fn page(request: Request) -> laravel::Result<String> {
+        let Some(nonces) = request.extension::<CspNonces>().cloned() else {
+            return Err(AdapterError::MissingRequestNonceScope.into());
+        };
+        let nonce = tokio::spawn(async move {
+            assert!(matches!(
+                csp_nonce_script(),
+                Err(AdapterError::MissingRequestNonceScope)
+            ));
+            let nonce = nonces.scope(async { csp_nonce_script() }).await?;
+            assert_eq!(nonces.store_arc().nonces(NonceTarget::Script), [nonce.as_str()]);
+            assert!(matches!(
+                csp_nonce_script(),
+                Err(AdapterError::MissingRequestNonceScope)
+            ));
+            Ok::<_, AdapterError>(nonce)
+        })
+        .await??;
+
+        Ok(format!(r#"<script nonce="{nonce}"></script>"#))
+    }
+
+    let app = Application::configure()
+        .with_providers(|providers| {
+            providers.add(SecureHeadersServiceProvider);
+        })
+        .with_routing(|routes, _| {
+            routes.routes(|route| {
+                route.get("/", page).middleware(
+                    SecureHeadersMiddleware::new().with_nonce_generator(FixedNonceGenerator::new("dGVzdA==")),
+                );
+            });
+        })
+        .create();
+
+    let response = app.get("/").await;
+    response.assert_ok();
+    assert_eq!(response.text(), r#"<script nonce="dGVzdA=="></script>"#);
+    assert_eq!(
+        response.header("content-security-policy"),
+        Some("script-src 'nonce-dGVzdA=='")
     );
 }

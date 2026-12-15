@@ -47,9 +47,11 @@ tests = [
 [[ability]]
 id = "headers.ordering_and_filtering"
 upstream = "SecureHeaders::headers() merges header groups in order and omits disabled or empty headers"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Filters only empty strings and None for string headers. Preserves explicit \"0\" values (such as X-XSS-Protection: 0) that PHP array_filter drops."
 tests = [
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::misc_headers_preserve_zero_and_other_control_free_values",
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
   "conformance/fixtures/headers.json#headers-all-disabled",
   "conformance/fixtures/headers.json#headers-full-hardened-merge-order",
@@ -73,6 +75,8 @@ core = false
 tests = [
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
   "crates/laravel-rust-secure-headers-core/tests/security.rs::config_loaders_report_typed_failures",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::config_files_are_bounded",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::config_loader_rejects_fifo_without_blocking",
   "conformance/fixtures/headers.json#headers-from-file-defaults",
   "conformance/fixtures/headers.json#headers-from-file-missing",
 ]
@@ -287,31 +291,39 @@ tests = [
 [[ability]]
 id = "csp.hashes"
 upstream = "CSP hashes support sha256, sha384, and sha512 with base64 validation and skip unknown algorithms or invalid base64"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Fails closed with InvalidHeaderValue on unknown hash algorithms or non-canonical or malformed base64 hashes, and deduplicates identical hashes. PHP skips invalid hashes."
 tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp_hashes_fail_closed_and_valid_hashes_match_php",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::csp_deduplicates_normalized_source_tokens",
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
-  "crates/laravel-rust-secure-headers-core/tests/security.rs::csp_skips_invalid_base64_and_deduplicates_normalized_source_tokens",
   "conformance/fixtures/csp.json#csp-hashes-valid-and-invalid",
 ]
 
 [[ability]]
 id = "csp.nonces"
 upstream = "CSP directive nonces validate base64 and emit 'nonce-<value>'"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Fails closed with InvalidHeaderValue on non-canonical or malformed configured base64 nonces and deduplicates identical nonces. PHP skips invalid nonces."
 tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp_nonces_fail_closed_and_valid_nonces_match_php",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::csp_deduplicates_normalized_source_tokens",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::nonce_stores_remove_clear_and_keep_requests_isolated",
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
-  "crates/laravel-rust-secure-headers-core/tests/security.rs::csp_skips_invalid_base64_and_deduplicates_normalized_source_tokens",
   "conformance/fixtures/csp.json#csp-nonces-valid-and-invalid",
 ]
 
 [[ability]]
 id = "csp.allow"
 upstream = "CSP allowlist entries are emitted after keywords, schemes, hashes, and nonces"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Rejects single-quoted keywords, nonces, and hashes, as well as non-ASCII and directive separators, in raw allow entries. Deduplicates identical normalized sources."
 tests = [
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::csp_allow_rejects_quoted_expressions",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::csp_deduplicates_normalized_source_tokens",
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
   "conformance/fixtures/csp.json#csp-source-ordering-within-directive",
 ]
@@ -331,9 +343,11 @@ tests = [
 [[ability]]
 id = "csp.trusted_types"
 upstream = "CSP require-trusted-types-for ('script') and trusted-types (enable, none, policies, allow-duplicates)"
-status = "covered"
+status = "diverged"
 core = false
+reason = "Validates Trusted Types policy names against the policy-name grammar and rejects quoted keywords, separators, and non-ASCII."
 tests = [
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::csp_trusted_types_enforces_policy_names",
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
   "conformance/fixtures/csp.json#csp-require-trusted-types-for-script",
   "conformance/fixtures/csp.json#csp-trusted-types-empty",
@@ -471,6 +485,7 @@ core = false
 tests = [
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
   "crates/laravel-rust-secure-headers-core/tests/security.rs::nel_preserves_sparse_key_order_and_php_json_escaping",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::nel_rejects_colliding_normalized_keys",
   "conformance/fixtures/headers.json#headers-nel-enabled-empty-report-to-omitted",
   "conformance/fixtures/headers.json#headers-nel-enabled-defaults",
   "conformance/fixtures/headers.json#headers-nel-enabled-custom",

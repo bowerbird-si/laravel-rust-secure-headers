@@ -69,9 +69,9 @@ In `resources/views/home.blade.html`:
 
 **How it works and pitfalls:** `SecureHeadersMiddleware` executes the route handler inside a request-local nonce scope before serializing headers. Calling `csp_nonce()` outside the middleware returns `AdapterError::MissingRequestNonceScope` instead of silently emitting an unmatched nonce.
 
-## 2. Enforce HSTS preload requirements at startup
+## 2. Check HSTS preload header fields at startup
 
-**Goal:** Enable HSTS and verify at configuration time that the policy meets `hstspreload.org` rules (`max-age >= 31536000`, `includeSubDomains`, and `preload`).
+Enable HSTS and verify the configured header fields for preloading at startup.
 
 ```rust
 use laravel_rust_secure_headers::{SecureHeaders, SecureHeadersConfig, SecureHeadersError};
@@ -88,7 +88,7 @@ fn build_hsts_serializer() -> Result<SecureHeaders, SecureHeadersError> {
 }
 ```
 
-**How it works and pitfalls:** `StrictTransportSecurityBuilder` matches PHP by serializing any `max-age` and flag combination. Calling `config.hsts.validate_preload()?` (or checking `config.hsts.is_preload_eligible()`) catches accidental `max-age < 31536000` or missing `includeSubDomains` before deployment. Enable HSTS only after every subdomain serves valid HTTPS.
+`validate_preload()` and `is_preload_eligible()` check `max-age >= 31536000`, `includeSubDomains`, and `preload` independently of `hsts.enable`. Submission also requires a valid TLS certificate, same-host HTTP-to-HTTPS redirects when listening on port 80, and HTTPS on all subdomains. [HSTS preload submission requirements](https://hstspreload.org/#submission-requirements)
 
 ## 3. Load policy from a JSON file with environment overrides
 
@@ -126,7 +126,7 @@ SECURE_HEADERS_CSP_REPORT_ONLY=false
 
 ## 4. Keep route-specific headers with `preserve_existing`
 
-**Goal:** Allow an embeddable widget route to set its own `X-Frame-Options` or `Content-Security-Policy` without the middleware overwriting it.
+Allow a partner site to embed a widget by preserving the route’s `Content-Security-Policy` with a custom `frame-ancestors` directive. Browsers that enforce `frame-ancestors` use it to decide which origins may embed the widget.
 
 ```rust
 use laravel::axum::http::header::{HeaderName, HeaderValue};
@@ -136,8 +136,8 @@ use laravel_rust_secure_headers::SecureHeadersMiddleware;
 async fn embed_widget() -> Response {
     let mut response = "<div>widget</div>".into_response();
     response.headers_mut().insert(
-        HeaderName::from_static("x-frame-options"),
-        HeaderValue::from_static("ALLOW-FROM https://partner.example.test"),
+        HeaderName::from_static("content-security-policy"),
+        HeaderValue::from_static("frame-ancestors 'self' https://partner.example.test"),
     );
     response
 }

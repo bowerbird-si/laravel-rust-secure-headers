@@ -31,8 +31,8 @@ pub use builders::{
     StrictTransportSecurityBuilder,
 };
 pub use config::{
-    ClearSiteDataConfig, ExpectCtConfig, HstsConfig, NelConfig, PermissionDirective, PermissionsPolicyConfig,
-    SecureHeadersConfig,
+    ClearSiteDataConfig, ExpectCtConfig, HstsConfig, MAX_CONFIG_FILE_BYTES, NelConfig, PermissionDirective,
+    PermissionsPolicyConfig, SecureHeadersConfig,
 };
 pub use csp::{
     ContentSecurityPolicyBuilder, CspConfig, CspDirective, RequireTrustedTypesForConfig, SandboxConfig,
@@ -92,6 +92,9 @@ impl SecureHeaders {
         let mut endpoints = Vec::new();
         for (name, url) in &config.reporting {
             key("Reporting-Endpoints", "endpoint name", name)?;
+            if !url.is_ascii() {
+                return Err(invalid("Reporting-Endpoints", "endpoint URL"));
+            }
             quoted("Reporting-Endpoints", "endpoint URL", url)?;
             no_spaces("Reporting-Endpoints", "endpoint URL", url)?;
             endpoints.push(format!("{name}=\"{url}\""));
@@ -190,11 +193,20 @@ fn network_error_logging(config: &NelConfig) -> Result<Option<String>, SecureHea
 
     let mut fields = IndexMap::new();
     for (name, value) in config.fields() {
-        if name != "enable" {
-            header_text("NEL", "key", &name)?;
-            let json = nel_json_value(&value)?;
-            fields.insert(name.replace('-', "_"), json);
+        if name == "enable" {
+            continue;
         }
+        header_text("NEL", "key", &name)?;
+        let normalized = name.replace('-', "_");
+        let reserved = matches!(
+            normalized.as_str(),
+            "report_to" | "max_age" | "include_subdomains" | "success_fraction" | "failure_fraction"
+        );
+        // Built-in fields use kebab-case in config. Reject aliases even when the built-in is absent.
+        if (reserved && name == normalized) || fields.contains_key(&normalized) {
+            return Err(invalid("NEL", "key"));
+        }
+        fields.insert(normalized, nel_json_value(&value)?);
     }
 
     if !config.enable || config.report_to.is_empty() || config.report_to == "0" {

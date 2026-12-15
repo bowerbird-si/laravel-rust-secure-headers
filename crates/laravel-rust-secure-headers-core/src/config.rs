@@ -1,4 +1,11 @@
-use std::{fs, io, path::Path};
+use std::{
+    fs::OpenOptions,
+    io::{self, Read},
+    path::Path,
+};
+
+#[cfg(unix)]
+use std::os::unix::fs::OpenOptionsExt;
 
 use indexmap::IndexMap;
 use serde::de::DeserializeOwned;
@@ -6,6 +13,14 @@ use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::Value;
 
 use crate::{CspConfig, SecureHeadersError};
+
+/// Size limit in bytes for Rust's JSON equivalent of PHP `SecureHeaders::fromFile`.
+///
+/// ```
+/// use laravel_rust_secure_headers_core::MAX_CONFIG_FILE_BYTES;
+/// assert_eq!(MAX_CONFIG_FILE_BYTES, 1024 * 1024);
+/// ```
+pub const MAX_CONFIG_FILE_BYTES: u64 = 1024 * 1024;
 
 /// Configuration for PHP `SecureHeaders::__construct`.
 ///
@@ -107,7 +122,9 @@ impl SecureHeadersConfig {
         Self::from_json_bytes(input.as_bytes())
     }
 
-    /// Load the configuration used by PHP `SecureHeaders::fromFile` from JSON.
+    /// Load the configuration used by PHP `SecureHeaders::fromFile` from a regular JSON file.
+    ///
+    /// Reads at most `MAX_CONFIG_FILE_BYTES + 1` bytes to detect oversized files.
     ///
     /// ```no_run
     /// use laravel_rust_secure_headers_core::SecureHeadersConfig;
@@ -116,7 +133,7 @@ impl SecureHeadersConfig {
     /// ```
     pub fn from_file(path: impl AsRef<Path>) -> Result<Self, SecureHeadersError> {
         let path = path.as_ref();
-        let data = fs::read(path).map_err(|source| {
+        let data = read_config_file(path).map_err(|source| {
             if source.kind() == io::ErrorKind::NotFound {
                 SecureHeadersError::ConfigFileNotFound { path: path.into() }
             } else {
@@ -338,7 +355,10 @@ impl HstsConfig {
         self
     }
 
-    /// Audit whether PHP `hsts` settings meet the preload directive requirements.
+    /// Check the three preload fields in PHP's `hsts` settings, independently of `enable`.
+    ///
+    /// For example, `HstsConfig::default().is_preload_eligible()` returns `false`.
+    /// TLS certificates, redirects, and HTTPS availability are deployment checks.
     pub fn is_preload_eligible(&self) -> bool {
         self.max_age >= 31_536_000 && self.include_sub_domains && self.preload
     }
@@ -535,6 +555,29 @@ impl<'de> Deserialize<'de> for NelConfig {
 
 fn nel_field<T: DeserializeOwned, E: serde::de::Error>(value: &Value) -> Result<T, E> {
     T::deserialize(value).map_err(E::custom)
+}
+
+fn read_config_file(path: &Path) -> io::Result<Vec<u8>> {
+    let mut options = OpenOptions::new();
+    options.read(true);
+    #[cfg(unix)]
+    options.custom_flags(libc::O_NONBLOCK);
+    let file = options.open(path)?;
+    if !file.metadata()?.is_file() {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "configuration path must be a regular file",
+        ));
+    }
+    let mut data = Vec::new();
+    file.take(MAX_CONFIG_FILE_BYTES + 1).read_to_end(&mut data)?;
+    if data.len() as u64 > MAX_CONFIG_FILE_BYTES {
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            "configuration file exceeds maximum size",
+        ));
+    }
+    Ok(data)
 }
 
 pub(crate) fn php_object<'de, D, T>(deserializer: D) -> Result<T, D::Error>

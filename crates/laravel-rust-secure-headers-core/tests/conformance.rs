@@ -16,6 +16,9 @@ use serde_json::{Value, json};
 const CSP: &str = "Content-Security-Policy";
 const XSS_ZERO: &str = "headers-x-xss-protection-zero-php-filter";
 
+const CSP_INVALID_HASHES: &str = "csp-hashes-valid-and-invalid";
+const CSP_INVALID_NONCES: &str = "csp-nonces-valid-and-invalid";
+
 #[derive(Deserialize)]
 struct Corpus<T> {
     group: String,
@@ -236,6 +239,10 @@ fn verify(group: &str) {
 
     for (case, fixture) in cases.cases.iter().zip(fixtures.cases) {
         assert_eq!(case.id, fixture.id);
+        if matches!(case.id.as_str(), CSP_INVALID_HASHES | CSP_INVALID_NONCES) {
+            // These cases have dedicated tests asserting both the error and the PHP output.
+            continue;
+        }
         let mut actual = dispatch(case);
         if case.id == XSS_ZERO {
             actual["entries"]
@@ -298,6 +305,53 @@ fn xss_zero_is_explicitly_emitted_in_rust() {
         .unwrap();
     assert!(fixture.out["headers"].get("X-XSS-Protection").is_none());
     assert_eq!(dispatch(case)["headers"]["X-XSS-Protection"], "0");
+}
+
+fn csp_divergence(id: &str, field: &'static str) -> (Value, Value) {
+    let cases: Corpus<Case> = corpus("cases", "csp");
+    let fixtures: Corpus<Fixture> = corpus("fixtures", "csp");
+    let case = cases.cases.iter().find(|case| case.id == id).unwrap();
+    let fixture = fixtures
+        .cases
+        .into_iter()
+        .find(|fixture| fixture.id == id)
+        .unwrap();
+    let config = json!({ "csp": case.config });
+    let parsed = SecureHeadersConfig::from_json_str(&config.to_string()).unwrap();
+    assert!(matches!(
+        ContentSecurityPolicyBuilder::new(&parsed.csp).get(),
+        Err(SecureHeadersError::InvalidHeaderValue { header: CSP, field: bad }) if bad == field
+    ));
+    (config, fixture.out)
+}
+
+fn assert_csp_matches_php(config: Value, expected: Value) {
+    let config = SecureHeadersConfig::from_json_str(&config.to_string()).unwrap();
+    let csp = ContentSecurityPolicyBuilder::new(&config.csp).get().unwrap();
+    assert_eq!(Value::String(csp), expected);
+}
+
+#[test]
+fn csp_hashes_fail_closed_and_valid_hashes_match_php() {
+    let (mut config, expected) = csp_divergence(CSP_INVALID_HASHES, "hashes");
+    let hashes = config["csp"]["script-src"]["hashes"].as_object_mut().unwrap();
+
+    // PHP skips invalid base64 and unknown algorithms, and trims surrounding spaces.
+    hashes["sha256"].as_array_mut().unwrap().pop().unwrap();
+    hashes.shift_remove("sha777").unwrap();
+    hashes["sha384"][0] = json!(hashes["sha384"][0].as_str().unwrap().trim());
+    assert_csp_matches_php(config, expected);
+}
+
+#[test]
+fn csp_nonces_fail_closed_and_valid_nonces_match_php() {
+    let (mut config, expected) = csp_divergence(CSP_INVALID_NONCES, "nonces");
+    let nonces = config["csp"]["script-src"]["nonces"].as_array_mut().unwrap();
+
+    // PHP skips invalid base64 and trims surrounding spaces.
+    nonces.remove(0);
+    nonces[1] = json!(nonces[1].as_str().unwrap().trim());
+    assert_csp_matches_php(config, expected);
 }
 
 #[test]

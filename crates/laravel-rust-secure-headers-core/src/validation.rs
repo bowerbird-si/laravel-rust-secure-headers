@@ -56,15 +56,26 @@ pub(crate) fn base64(value: &str) -> bool {
     let unpadded = value.trim_end_matches('=');
     let padding = value.len() - unpadded.len();
     let remainder = unpadded.len() % 4;
+    let Some(last) = unpadded.bytes().last() else {
+        return false;
+    };
 
-    !unpadded.is_empty()
-        && unpadded
-            .bytes()
-            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'+' | b'/'))
-        && match padding {
-            0 => remainder != 1,
-            1 => remainder == 3,
-            2 => remainder == 2,
+    let last_value = match last {
+        b'A'..=b'Z' => last - b'A',
+        b'a'..=b'z' => last - b'a' + 26,
+        b'0'..=b'9' => last - b'0' + 52,
+        b'+' => 62,
+        b'/' => 63,
+        _ => return false,
+    };
+
+    unpadded
+        .bytes()
+        .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'+' | b'/'))
+        && match remainder {
+            0 => padding == 0,
+            2 => matches!(padding, 0 | 2) && last_value & 0x0f == 0,
+            3 => matches!(padding, 0 | 1) && last_value & 0x03 == 0,
             _ => false,
         }
 }

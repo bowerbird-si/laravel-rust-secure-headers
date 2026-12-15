@@ -61,6 +61,20 @@ impl CspNonces {
     pub fn store(&self) -> &NonceStore {
         &self.0
     }
+
+    /// Share the request store backing PHP's `csp_nonce()` equivalent.
+    ///
+    /// For example, pass `nonces.store_arc()` to `scope_nonces` in a custom renderer.
+    pub fn store_arc(&self) -> Arc<NonceStore> {
+        Arc::clone(&self.0)
+    }
+
+    /// Make the PHP `csp_nonce()` equivalent available while polling a future.
+    ///
+    /// For example, call `nonces.scope(async { csp_nonce_script() }).await?` in a spawned task.
+    pub async fn scope<F: Future>(&self, future: F) -> F::Output {
+        scope_nonces(self.store_arc(), future).await
+    }
 }
 
 /// Generate a nonce in the current request, like PHP `csp_nonce($target)`.

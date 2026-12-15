@@ -1,10 +1,11 @@
 //! Input validation and request nonce behavior.
 
 #![allow(clippy::unwrap_used)]
-use std::{collections::HashSet, path::Path};
+use std::{collections::HashSet, io, path::Path};
 
 use laravel_rust_secure_headers_core::{
-    FixedNonceGenerator, FnNonceGenerator, HstsConfig, NonceStore,
+    ContentSecurityPolicyBuilder, FixedNonceGenerator, FnNonceGenerator, HstsConfig, MAX_CONFIG_FILE_BYTES,
+    NonceStore,
     NonceTarget::{Script, Style},
     SecureHeaders, SecureHeadersConfig, SecureHeadersError,
 };
@@ -83,18 +84,18 @@ fn rejects_controls_in_reporting_permissions_expect_ct_clear_site_data_and_nel()
 }
 
 #[test]
-fn rejects_controls_throughout_csp_even_in_overridden_values() {
-    for control in ['\r', '\n', '\0', '\t', '\x1f', '\x7f'] {
-        let value = format!("safe{control}token");
+fn rejects_non_ascii_and_controls_throughout_csp_even_in_overridden_values() {
+    for ch in ['\r', '\n', '\0', '\t', '\x1f', '\x7f', 'é', '\u{a0}', '🦀'] {
+        let value = format!("safe{ch}token");
         for policy in [
             json!({ (value.clone()): { "self": true } }),
-            json!({ "img-src": { (value.clone()): true } }),
+            json!({ "img-src": { (value.clone()): false } }),
             json!({ "img-src": { "schemes": [value] } }),
             json!({ "img-src": { "none": true, "allow": [value] } }),
             json!({ "script-src": { "hashes": { (value.clone()): [] } } }),
-            json!({ "script-src": { "hashes": { "ignored-algorithm": [value] } } }),
+            json!({ "script-src": { "hashes": { "sha256": [value] } } }),
             json!({ "script-src": { "nonces": [value] } }),
-            json!({ "sandbox": { (value.clone()): true } }),
+            json!({ "sandbox": { "enable": false, (value.clone()): false } }),
             json!({ "trusted-types": { "none": true, "policies": [value] } }),
             json!({ "report-to": value }),
             json!({ "report-uri": [value] }),
@@ -155,6 +156,12 @@ fn quoted_headers_reject_bad_names_and_unsafe_quoted_values() {
         );
         rejects(json!({ "expect-ct": { "report-uri": value } }), "Expect-CT");
     }
+    for value in ["https://example.test/é", "https://example.test/\u{a0}"] {
+        rejects(
+            json!({ "reporting": { "example": value } }),
+            "Reporting-Endpoints",
+        );
+    }
     for value in ["https://example.test/a b", " https://example.test"] {
         rejects(
             json!({ "reporting": { "example": value } }),
@@ -193,35 +200,129 @@ fn supports_ordered_php_maps_and_empty_arrays() {
 }
 
 #[test]
-fn csp_skips_invalid_base64_and_deduplicates_normalized_source_tokens() {
-    let headers = headers(json!({
+fn csp_deduplicates_normalized_source_tokens() {
+    let config = SecureHeadersConfig::from_json_str(
+        r#"{
         "csp": {
             "enable": true,
             "script-src": {
                 "self": true,
                 "schemes": ["https:", " https ", "data"],
                 "hashes": {
-                    "sha256": ["dGVzdA==", " dGVzdA== ", "", "AA=A", "AA=", "AAAA=", "A", "A A", "AA==="],
-                    "sha512": ["dGVzdA=="],
-                    "sha777": ["dGVzdA=="]
+                    "sha256": ["dGVzdA==", "dGVzdA=="],
+                    "sha512": ["dGVzdA=="]
                 },
-                "nonces": ["", " A ", "AA BB", "YQ", " YQ ", "YWE", "YWE=", "YWFh"],
-                "allow": ["'self'", "https:", "data:", "https://example.test", "https://example.test"]
+                "nonces": ["YQ", "YQ", "AAA=", "YWE", "YWE=", "YWFh"],
+                "allow": ["https:", "data:", "https://example.test", "https://example.test"]
             }
         }
-    }))
+    }"#,
+    )
     .unwrap();
     assert_eq!(
-        headers[CSP],
-        "script-src 'self' https: data: 'sha256-dGVzdA==' 'sha512-dGVzdA==' 'nonce-YQ' 'nonce-YWE' 'nonce-YWE=' 'nonce-YWFh' https://example.test",
+        ContentSecurityPolicyBuilder::new(&config.csp).get().unwrap(),
+        "script-src 'self' https: data: 'sha256-dGVzdA==' 'sha512-dGVzdA==' 'nonce-YQ' 'nonce-AAA=' 'nonce-YWE' 'nonce-YWE=' 'nonce-YWFh' https://example.test",
     );
+}
+
+#[test]
+fn csp_rejects_invalid_hashes_and_nonces_even_when_disabled_or_replaced() {
+    let store = NonceStore::default();
+    store.add(Script, "AAA=").unwrap();
+    store.add(Script, "AA").unwrap();
+    store.add(Script, "oYvCFuvmnmawgMYMpObFBw").unwrap();
+
+    for value in [
+        "",
+        "invalid!",
+        " dGVzdA== ",
+        "A A",
+        "AA=A",
+        "AA=",
+        "AAAA=",
+        "A",
+        "AA===",
+        "AB==",
+        "AB",
+        "AAB=",
+        "AAB",
+    ] {
+        for (settings, field) in [
+            (json!({ "none": true, "hashes": { "sha256": [value] } }), "hashes"),
+            (json!({ "none": true, "nonces": [value] }), "nonces"),
+        ] {
+            let config = json!({ "csp": { "enable": false, "script-src": settings } });
+            let serializer = SecureHeaders::from_json_str(&config.to_string()).unwrap();
+            assert!(
+                matches!(
+                    serializer.headers_with_nonces(&store),
+                    Err(SecureHeadersError::InvalidHeaderValue { header: CSP, field: bad }) if bad == field
+                ),
+                "{config}"
+            );
+        }
+    }
+
+    for hashes in [json!({ "sha777": [] }), json!({ "SHA256": ["dGVzdA=="] })] {
+        let config = json!({ "csp": { "script-src": { "none": true, "hashes": hashes } } });
+        assert!(matches!(
+            headers(config),
+            Err(SecureHeadersError::InvalidHeaderValue {
+                header: CSP,
+                field: "hash algorithm"
+            })
+        ));
+    }
+}
+
+#[test]
+fn csp_allow_rejects_quoted_expressions() {
+    for source in [
+        "'self'",
+        "'unsafe-inline'",
+        "'unsafe-eval'",
+        "'nonce-YQ=='",
+        "'sha256-YQ=='",
+        "'strict-dynamic'",
+    ] {
+        rejects(
+            json!({ "csp": { "script-src": { "none": true, "allow": [source] } } }),
+            CSP,
+        );
+    }
+}
+
+#[test]
+fn csp_trusted_types_enforces_policy_names() {
+    for policy in [
+        "'none'",
+        "'allow-duplicates'",
+        "",
+        "  ",
+        "a*b",
+        "test:policy",
+        "test\"policy",
+    ] {
+        rejects(
+            json!({ "csp": { "trusted-types": { "none": true, "policies": [policy] } } }),
+            CSP,
+        );
+    }
+
+    let headers = headers(json!({ "csp": {
+        "enable": true,
+        "trusted-types": { "enable": true, "policies": ["*", "  Az09#=_/@.%-  "] }
+    } }))
+    .unwrap();
+    assert_eq!(headers[CSP], "trusted-types * Az09#=_/@.%-");
 }
 
 #[test]
 fn nonce_store_rejects_bad_base64_and_controls_without_mutating() {
     let store = NonceStore::new(FixedNonceGenerator::new("bad nonce"));
     for nonce in [
-        "", " ", " AA==", "AA== ", "AA BB", "A", "AAAA=", "AA=", "A===", "A_B-", "AB=C",
+        "", " ", " AA==", "AA== ", "AA BB", "A", "AAAA=", "AA=", "A===", "A_B-", "AB=C", "AB==", "AB",
+        "AAB=", "AAB",
     ] {
         assert!(
             matches!(store.add(Script, nonce), Err(SecureHeadersError::InvalidNonce)),
@@ -339,7 +440,7 @@ fn deterministic_generators_can_be_injected() {
 #[test]
 fn nonce_stores_remove_clear_and_keep_requests_isolated() {
     let serializer = SecureHeaders::from_json_str(
-        r#"{"csp":{"enable":true,"script-src":{"self":true,"nonces":["YQ=="]}}}"#,
+        r#"{"csp":{"enable":true,"script-src":{"self":true,"nonces":["ZA=="]},"style-src":{"nonces":["ZA=="]}}}"#,
     )
     .unwrap();
     let first = NonceStore::default();
@@ -355,14 +456,15 @@ fn nonce_stores_remove_clear_and_keep_requests_isolated() {
     first.add(Script, "YQ==").unwrap();
     assert_eq!(
         serializer.headers_with_nonces(&first).unwrap()[CSP],
-        "script-src 'self' 'nonce-YQ==' 'nonce-Yg==' 'nonce-Yw=='; style-src 'nonce-YQ=='"
+        "script-src 'self' 'nonce-Yg==' 'nonce-Yw==' 'nonce-YQ=='; style-src 'nonce-YQ=='"
     );
     first.remove(Some(Style), None);
     assert!(first.nonces(Style).is_empty());
     assert_eq!(
         serializer.headers_with_nonces(&second).unwrap()[CSP],
-        "script-src 'self' 'nonce-YQ=='"
+        "script-src 'self'"
     );
+    assert_eq!(serializer.headers().unwrap()[CSP], "script-src 'self'");
     assert!(serializer.nonces().nonces(Script).is_empty());
 
     second.add(Style, "ZA==").unwrap();
@@ -396,6 +498,64 @@ fn config_loaders_report_typed_failures() {
 }
 
 #[test]
+fn config_files_are_bounded() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("config.json");
+    let mut json = b"{}".to_vec();
+    json.resize(MAX_CONFIG_FILE_BYTES as usize, b' ');
+    std::fs::write(&path, &json).unwrap();
+    SecureHeadersConfig::from_file(&path).unwrap();
+
+    json.push(b' ');
+    std::fs::write(&path, &json).unwrap();
+    assert!(matches!(
+        SecureHeaders::from_file(&path),
+        Err(SecureHeadersError::ConfigIo { source, .. })
+            if source.kind() == io::ErrorKind::InvalidData
+                && source.to_string() == "configuration file exceeds maximum size"
+    ));
+}
+
+#[cfg(unix)]
+#[test]
+fn config_loader_rejects_fifo_without_blocking() {
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("config.fifo");
+    assert!(
+        std::process::Command::new("mkfifo")
+            .arg(&path)
+            .status()
+            .unwrap()
+            .success()
+    );
+
+    let (send, receive) = std::sync::mpsc::channel();
+    let loader = std::thread::spawn(move || {
+        send.send(SecureHeadersConfig::from_file(&path)).unwrap();
+    });
+    let result = receive.recv_timeout(std::time::Duration::from_secs(5)).unwrap();
+    loader.join().unwrap();
+    assert!(matches!(
+        result,
+        Err(SecureHeadersError::ConfigIo { source, .. })
+            if source.kind() == io::ErrorKind::InvalidInput
+                && source.to_string() == "configuration path must be a regular file"
+    ));
+}
+
+#[test]
+fn misc_headers_preserve_zero_and_other_control_free_values() {
+    let headers = headers(json!({
+        "server": "0", "x-xss-protection": "0", "referrer-policy": "", "x-download-options": null
+    }))
+    .unwrap();
+    assert_eq!(headers["Server"], "0");
+    assert_eq!(headers["X-XSS-Protection"], "0");
+    assert!(!headers.contains_key("Referrer-Policy"));
+    assert!(!headers.contains_key("X-Download-Options"));
+}
+
+#[test]
 fn powered_by_falls_back_only_for_a_missing_or_null_modern_key() {
     for mut config in [
         json!({"x-power-by":"Legacy"}),
@@ -424,6 +584,30 @@ fn nel_preserves_sparse_key_order_and_php_json_escaping() {
         r#"{"failure_fraction":1.0,"success_fraction":1.0e-5,"extra_key":[0,"a\/b\u00e6"],"report_to":"endpoint"}"#,
     );
     rejects(json!({ "nel": { "extra-key": ["\r"] } }), "NEL");
+}
+
+#[test]
+fn nel_rejects_colliding_normalized_keys() {
+    for config in [
+        json!({ "report_to": "shadow" }),
+        json!({ "max_age": 0, "max-age": 30 }),
+        json!({ "failure-fraction": 1.0, "failure_fraction": 0.0 }),
+        json!({ "include_subdomains": true }),
+        json!({ "success_fraction": 1.0 }),
+        json!({ "foo-bar": 1, "foo_bar": 2 }),
+        json!({ "foo_bar": 1, "foo-bar": 2 }),
+    ] {
+        assert!(
+            matches!(
+                headers(json!({ "nel": config })),
+                Err(SecureHeadersError::InvalidHeaderValue {
+                    header: "NEL",
+                    field: "key"
+                })
+            ),
+            "{config}"
+        );
+    }
 }
 
 #[test]
