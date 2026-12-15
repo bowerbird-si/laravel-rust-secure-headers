@@ -1,0 +1,36 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "bepsvpt/secure-headers": "9.1.1"
+        }
+    },
+    "group": "permissions-policy",
+    "cases": [
+        {
+            "id": "permissions-mixed-policies",
+            "out": "autoplay=(), camera=(self \"http://example.com\"), fullscreen=*, usb=(\"https://example.com\" \"https://www.example.com\")"
+        },
+        {
+            "id": "permissions-priority-none-over-star",
+            "out": "accelerometer=()"
+        },
+        {
+            "id": "permissions-priority-star-over-self",
+            "out": "accelerometer=*"
+        },
+        {
+            "id": "permissions-empty-directive-gives-empty-parens",
+            "out": "accelerometer=()"
+        },
+        {
+            "id": "permissions-invalid-origins-filtered",
+            "out": "accelerometer=(\"https://example.com\"), autoplay=(self)"
+        },
+        {
+            "id": "permissions-enable-key-skipped",
+            "out": "geolocation=(self)"
+        }
+    ]
+}

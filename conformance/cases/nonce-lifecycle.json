@@ -1,0 +1,40 @@
+{
+  "group": "nonce-lifecycle",
+  "cases": [
+    {
+      "id": "nonce-script-single",
+      "fn": "nonce_lifecycle",
+      "scenario": "script-single"
+    },
+    {
+      "id": "nonce-style-helper",
+      "fn": "nonce_lifecycle",
+      "scenario": "style-helper"
+    },
+    {
+      "id": "nonce-both-script-and-style",
+      "fn": "nonce_lifecycle",
+      "scenario": "both-script-and-style"
+    },
+    {
+      "id": "nonce-remove-all",
+      "fn": "nonce_lifecycle",
+      "scenario": "remove-all"
+    },
+    {
+      "id": "nonce-remove-target",
+      "fn": "nonce_lifecycle",
+      "scenario": "remove-target"
+    },
+    {
+      "id": "nonce-remove-specific",
+      "fn": "nonce_lifecycle",
+      "scenario": "remove-specific"
+    },
+    {
+      "id": "nonce-cleared-on-destruct",
+      "fn": "nonce_lifecycle",
+      "scenario": "cleared-on-destruct"
+    }
+  ]
+}

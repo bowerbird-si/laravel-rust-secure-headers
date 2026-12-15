@@ -1,0 +1,302 @@
+{
+  "group": "csp",
+  "cases": [
+    {
+      "id": "csp-empty-directives",
+      "fn": "csp",
+      "config": {
+        "img-src": [],
+        "font-src": [],
+        "script-src": {
+          "none": false,
+          "self": false,
+          "unsafe-eval": false,
+          "unsafe-hashes": false,
+          "unsafe-inline": false,
+          "wasm-unsafe-eval": false,
+          "strict-dynamic": false,
+          "report-sample": false,
+          "allow": [],
+          "hashes": { "sha256": [] },
+          "nonces": [],
+          "schemes": []
+        }
+      }
+    },
+    {
+      "id": "csp-unknown-directive-ignored",
+      "fn": "csp",
+      "config": {
+        "unknown-src": { "self": true },
+        "navigate-to": { "self": true },
+        "plugin-types": { "self": true },
+        "default-src": { "self": true }
+      }
+    },
+    {
+      "id": "csp-all-21-whitelisted-directives",
+      "fn": "csp",
+      "config": {
+        "base-uri": { "self": true },
+        "child-src": { "self": true },
+        "connect-src": { "self": true },
+        "default-src": { "self": true },
+        "fenced-frame-src": { "self": true },
+        "font-src": { "self": true },
+        "form-action": { "self": true },
+        "frame-ancestors": { "self": true },
+        "frame-src": { "self": true },
+        "img-src": { "self": true },
+        "manifest-src": { "self": true },
+        "media-src": { "self": true },
+        "object-src": { "none": true },
+        "prefetch-src": { "self": true },
+        "script-src": { "self": true },
+        "script-src-attr": { "none": true },
+        "script-src-elem": { "self": true },
+        "style-src": { "self": true },
+        "style-src-attr": { "none": true },
+        "style-src-elem": { "self": true },
+        "worker-src": { "self": true }
+      }
+    },
+    {
+      "id": "csp-none-short-circuit",
+      "fn": "csp",
+      "config": {
+        "object-src": {
+          "none": true,
+          "self": true,
+          "unsafe-inline": true,
+          "schemes": ["https:"],
+          "hashes": { "sha256": ["eAhF1Kdccp0BTXM6nMW7SYBdV0c3fZwzcC177TQ692g="] },
+          "nonces": ["Mzk3Nzg4MTcwMiw2MjQ3MTQ3OTk="],
+          "allow": ["https://cdn.example.com"]
+        }
+      }
+    },
+    {
+      "id": "csp-all-keywords",
+      "fn": "csp",
+      "config": {
+        "script-src": {
+          "self": true,
+          "unsafe-inline": true,
+          "unsafe-eval": true,
+          "wasm-unsafe-eval": true,
+          "unsafe-hashes": true,
+          "strict-dynamic": true,
+          "report-sample": true,
+          "unsafe-allow-redirects": true
+        }
+      }
+    },
+    {
+      "id": "csp-strict-dynamic-with-fallback",
+      "fn": "csp",
+      "config": {
+        "base-uri": { "self": true },
+        "object-src": { "none": true },
+        "script-src": {
+          "self": true,
+          "unsafe-inline": true,
+          "strict-dynamic": true,
+          "report-sample": true,
+          "schemes": ["https:"],
+          "nonces": ["Mzk3Nzg4MTcwMiw2MjQ3MTQ3OTk="],
+          "allow": ["https://cdn.example.com"]
+        }
+      }
+    },
+    {
+      "id": "csp-schemes-colon-normalization",
+      "fn": "csp",
+      "config": {
+        "img-src": {
+          "schemes": ["https", "blob:", " data ", "wss:"]
+        }
+      }
+    },
+    {
+      "id": "csp-hashes-valid-and-invalid",
+      "fn": "csp",
+      "config": {
+        "script-src": {
+          "self": true,
+          "hashes": {
+            "sha256": [
+              "eAhF1Kdccp0BTXM6nMW7SYBdV0c3fZwzcC177TQ692g=",
+              "invalid-not-base64!"
+            ],
+            "sha384": [
+              "  oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC  "
+            ],
+            "sha512": [
+              "z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=="
+            ],
+            "sha777": [
+              "eAhF1Kdccp0BTXM6nMW7SYBdV0c3fZwzcC177TQ692g="
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "csp-nonces-valid-and-invalid",
+      "fn": "csp",
+      "config": {
+        "script-src": {
+          "nonces": [
+            "not-valid-base64?",
+            "Mzk3Nzg4MTcwMiw2MjQ3MTQ3OTk=",
+            "  oYvCFuvmnmawgMYMpObFBw  ",
+            "JTDEJ1tJpkGVoRUcTBE9s6EbWk0sVDYtLrZ909/1KRzJcxGE"
+          ]
+        }
+      }
+    },
+    {
+      "id": "csp-source-ordering-within-directive",
+      "fn": "csp",
+      "config": {
+        "script-src": {
+          "self": true,
+          "report-sample": true,
+          "schemes": ["https:"],
+          "hashes": {
+            "sha256": ["eAhF1Kdccp0BTXM6nMW7SYBdV0c3fZwzcC177TQ692g="]
+          },
+          "nonces": ["Mzk3Nzg4MTcwMiw2MjQ3MTQ3OTk="],
+          "allow": ["https://cdn.example.com", "https://*.example.test"]
+        }
+      }
+    },
+    {
+      "id": "csp-sandbox-empty",
+      "fn": "csp",
+      "config": {
+        "sandbox": { "enable": true }
+      }
+    },
+    {
+      "id": "csp-sandbox-all-14-flags",
+      "fn": "csp",
+      "config": {
+        "sandbox": {
+          "enable": true,
+          "allow-downloads": true,
+          "allow-forms": true,
+          "allow-modals": true,
+          "allow-orientation-lock": true,
+          "allow-pointer-lock": true,
+          "allow-popups": true,
+          "allow-popups-to-escape-sandbox": true,
+          "allow-presentation": true,
+          "allow-same-origin": true,
+          "allow-scripts": true,
+          "allow-storage-access-by-user-activation": true,
+          "allow-top-navigation": true,
+          "allow-top-navigation-by-user-activation": true,
+          "allow-top-navigation-to-custom-protocols": true,
+          "allow-unknown-flag": true
+        }
+      }
+    },
+    {
+      "id": "csp-sandbox-disabled",
+      "fn": "csp",
+      "config": {
+        "sandbox": {
+          "enable": false,
+          "allow-scripts": true
+        }
+      }
+    },
+    {
+      "id": "csp-require-trusted-types-for-script",
+      "fn": "csp",
+      "config": {
+        "require-trusted-types-for": { "script": true }
+      }
+    },
+    {
+      "id": "csp-trusted-types-empty",
+      "fn": "csp",
+      "config": {
+        "trusted-types": { "enable": true }
+      }
+    },
+    {
+      "id": "csp-trusted-types-policies-and-duplicates",
+      "fn": "csp",
+      "config": {
+        "trusted-types": {
+          "enable": true,
+          "allow-duplicates": true,
+          "policies": [" one ", "two"]
+        }
+      }
+    },
+    {
+      "id": "csp-trusted-types-none-overrides",
+      "fn": "csp",
+      "config": {
+        "trusted-types": {
+          "enable": true,
+          "none": true,
+          "allow-duplicates": true,
+          "policies": ["one", "two"]
+        }
+      }
+    },
+    {
+      "id": "csp-boolean-and-reporting-directives",
+      "fn": "csp",
+      "config": {
+        "block-all-mixed-content": true,
+        "upgrade-insecure-requests": true,
+        "report-to": "csp-endpoint",
+        "report-uri": [
+          "https://reports.example.test/csp",
+          "/csp-violation-report"
+        ]
+      }
+    },
+    {
+      "id": "csp-full-section-ordering",
+      "fn": "csp",
+      "config": {
+        "report-to": "csp-endpoint",
+        "report-uri": ["https://reports.example.test/csp"],
+        "block-all-mixed-content": true,
+        "upgrade-insecure-requests": true,
+        "base-uri": { "self": true },
+        "default-src": { "none": true },
+        "img-src": {
+          "self": true,
+          "schemes": ["data:", "https:"],
+          "allow": ["https://media.example.com"]
+        },
+        "script-src": {
+          "self": true,
+          "strict-dynamic": true,
+          "nonces": ["Mzk3Nzg4MTcwMiw2MjQ3MTQ3OTk="]
+        },
+        "style-src": {
+          "self": true,
+          "allow": ["https://styles.example.com"]
+        },
+        "sandbox": {
+          "enable": true,
+          "allow-forms": true,
+          "allow-scripts": true
+        },
+        "require-trusted-types-for": { "script": true },
+        "trusted-types": {
+          "enable": true,
+          "policies": ["default", "app-policy"]
+        }
+      }
+    }
+  ]
+}

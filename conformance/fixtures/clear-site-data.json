@@ -1,0 +1,36 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "bepsvpt/secure-headers": "9.1.1"
+        }
+    },
+    "group": "clear-site-data",
+    "cases": [
+        {
+            "id": "clear-site-data-empty",
+            "out": ""
+        },
+        {
+            "id": "clear-site-data-all",
+            "out": "\"*\""
+        },
+        {
+            "id": "clear-site-data-subset",
+            "out": "\"cache\", \"storage\""
+        },
+        {
+            "id": "clear-site-data-client-hints-and-execution-contexts",
+            "out": "\"clientHints\", \"executionContexts\""
+        },
+        {
+            "id": "clear-site-data-all-five",
+            "out": "\"cache\", \"clientHints\", \"cookies\", \"storage\", \"executionContexts\""
+        },
+        {
+            "id": "clear-site-data-unknown-key-ignored",
+            "out": "\"cache\""
+        }
+    ]
+}

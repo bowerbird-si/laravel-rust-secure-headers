@@ -1,0 +1,1418 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "bepsvpt/secure-headers": "9.1.1"
+        }
+    },
+    "group": "headers",
+    "cases": [
+        {
+            "id": "headers-shipped-defaults",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-from-file-defaults",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-from-file-missing",
+            "out": {
+                "throws": true,
+                "exception": "InvalidArgumentException",
+                "contains_does_not_exist": true
+            }
+        },
+        {
+            "id": "headers-all-disabled",
+            "out": {
+                "entries": [],
+                "headers": {}
+            }
+        },
+        {
+            "id": "headers-disable-single-header-null-and-empty",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-server-and-x-powered-by",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "X-Powered-By",
+                        "ExampleEngine"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Server",
+                        "ExampleServer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "X-Powered-By": "ExampleEngine",
+                    "Referrer-Policy": "no-referrer",
+                    "Server": "ExampleServer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-x-power-by-legacy-alias",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "X-Powered-By",
+                        "LegacyEngine"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "X-Powered-By": "LegacyEngine",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-x-powered-by-overrides-legacy-alias",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "X-Powered-By",
+                        "ModernEngine"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "X-Powered-By": "ModernEngine",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-x-dns-prefetch-control-on",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-DNS-Prefetch-Control",
+                        "on"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-DNS-Prefetch-Control": "on",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-x-dns-prefetch-control-off",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-DNS-Prefetch-Control",
+                        "off"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-DNS-Prefetch-Control": "off",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-x-xss-protection-block",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "X-XSS-Protection",
+                        "1; mode=block"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "X-XSS-Protection": "1; mode=block",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-x-xss-protection-zero-php-filter",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-cross-origin-hardened",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "require-corp"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "same-origin"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "same-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "require-corp",
+                    "Cross-Origin-Opener-Policy": "same-origin",
+                    "Cross-Origin-Resource-Policy": "same-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-cross-origin-unset",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer"
+                }
+            }
+        },
+        {
+            "id": "headers-reporting-endpoints",
+            "out": {
+                "entries": [
+                    [
+                        "Reporting-Endpoints",
+                        "nel=\"https://reports.example.test/nel\", csp=\"https://reports.example.test/csp\""
+                    ],
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Reporting-Endpoints": "nel=\"https://reports.example.test/nel\", csp=\"https://reports.example.test/csp\"",
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-nel-enabled-empty-report-to-omitted",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-nel-enabled-defaults",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "NEL",
+                        "{\"report_to\":\"nel-endpoint\",\"max_age\":86400,\"include_subdomains\":false,\"success_fraction\":0.0,\"failure_fraction\":1.0}"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "NEL": "{\"report_to\":\"nel-endpoint\",\"max_age\":86400,\"include_subdomains\":false,\"success_fraction\":0.0,\"failure_fraction\":1.0}",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-nel-enabled-custom",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "NEL",
+                        "{\"report_to\":\"nel-endpoint\",\"max_age\":3600,\"include_subdomains\":true,\"success_fraction\":0.25,\"failure_fraction\":0.01}"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "NEL": "{\"report_to\":\"nel-endpoint\",\"max_age\":3600,\"include_subdomains\":true,\"success_fraction\":0.25,\"failure_fraction\":0.01}",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-csp-enforced",
+            "out": {
+                "entries": [
+                    [
+                        "Content-Security-Policy",
+                        "default-src 'self'"
+                    ],
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Content-Security-Policy": "default-src 'self'",
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-csp-report-only",
+            "out": {
+                "entries": [
+                    [
+                        "Content-Security-Policy-Report-Only",
+                        "default-src 'self'"
+                    ],
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Content-Security-Policy-Report-Only": "default-src 'self'",
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-csp-disabled",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-hsts-enabled",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "Strict-Transport-Security",
+                        "max-age=31536000; includeSubDomains; preload"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-expect-ct-enabled",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "Expect-CT",
+                        "max-age=86400, enforce, report-uri=\"https://ct.example.test/report\""
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "Expect-CT": "max-age=86400, enforce, report-uri=\"https://ct.example.test/report\"",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-clear-site-data-enabled",
+            "out": {
+                "entries": [
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "Clear-Site-Data",
+                        "\"cache\", \"clientHints\", \"cookies\", \"storage\", \"executionContexts\""
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "Clear-Site-Data": "\"cache\", \"clientHints\", \"cookies\", \"storage\", \"executionContexts\"",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-permissions-policy-disabled",
+            "out": {
+                "entries": [
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "sameorigin"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "no-referrer"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "unsafe-none"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "cross-origin"
+                    ]
+                ],
+                "headers": {
+                    "X-Content-Type-Options": "nosniff",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "sameorigin",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "Referrer-Policy": "no-referrer",
+                    "Cross-Origin-Embedder-Policy": "unsafe-none",
+                    "Cross-Origin-Opener-Policy": "unsafe-none",
+                    "Cross-Origin-Resource-Policy": "cross-origin"
+                }
+            }
+        },
+        {
+            "id": "headers-full-hardened-merge-order",
+            "out": {
+                "entries": [
+                    [
+                        "Reporting-Endpoints",
+                        "csp=\"https://reports.example.test/csp\", nel=\"https://reports.example.test/nel\""
+                    ],
+                    [
+                        "Content-Security-Policy",
+                        "default-src 'none'; script-src 'self' 'strict-dynamic'; style-src 'self'; upgrade-insecure-requests; report-to csp"
+                    ],
+                    [
+                        "Permissions-Policy",
+                        "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)"
+                    ],
+                    [
+                        "Strict-Transport-Security",
+                        "max-age=63072000; includeSubDomains; preload"
+                    ],
+                    [
+                        "Expect-CT",
+                        "max-age=86400, enforce, report-uri=\"https://reports.example.test/ct\""
+                    ],
+                    [
+                        "Clear-Site-Data",
+                        "\"*\""
+                    ],
+                    [
+                        "NEL",
+                        "{\"report_to\":\"nel\",\"max_age\":86400,\"include_subdomains\":true,\"success_fraction\":0.0,\"failure_fraction\":1.0}"
+                    ],
+                    [
+                        "X-Content-Type-Options",
+                        "nosniff"
+                    ],
+                    [
+                        "X-DNS-Prefetch-Control",
+                        "off"
+                    ],
+                    [
+                        "X-Download-Options",
+                        "noopen"
+                    ],
+                    [
+                        "X-Frame-Options",
+                        "deny"
+                    ],
+                    [
+                        "X-Permitted-Cross-Domain-Policies",
+                        "none"
+                    ],
+                    [
+                        "X-Powered-By",
+                        "ExampleApp"
+                    ],
+                    [
+                        "X-XSS-Protection",
+                        "1; mode=block"
+                    ],
+                    [
+                        "Referrer-Policy",
+                        "strict-origin-when-cross-origin"
+                    ],
+                    [
+                        "Server",
+                        "ExampleEdge"
+                    ],
+                    [
+                        "Cross-Origin-Embedder-Policy",
+                        "credentialless"
+                    ],
+                    [
+                        "Cross-Origin-Opener-Policy",
+                        "same-origin-allow-popups"
+                    ],
+                    [
+                        "Cross-Origin-Resource-Policy",
+                        "same-site"
+                    ]
+                ],
+                "headers": {
+                    "Reporting-Endpoints": "csp=\"https://reports.example.test/csp\", nel=\"https://reports.example.test/nel\"",
+                    "Content-Security-Policy": "default-src 'none'; script-src 'self' 'strict-dynamic'; style-src 'self'; upgrade-insecure-requests; report-to csp",
+                    "Permissions-Policy": "accelerometer=(self), ambient-light-sensor=(self), attribution-reporting=*, autoplay=(self), bluetooth=(self), browsing-topics=*, camera=(self), compute-pressure=(self), cross-origin-isolated=(self), display-capture=(self), document-domain=*, encrypted-media=(self), fullscreen=(self), gamepad=(self), geolocation=(self), gyroscope=(self), hid=(self), identity-credentials-get=(self), idle-detection=(self), local-fonts=(self), magnetometer=(self), microphone=(self), midi=(self), otp-credentials=(self), payment=(self), picture-in-picture=*, publickey-credentials-create=(self), publickey-credentials-get=(self), screen-wake-lock=(self), serial=(self), speaker-selection=(self), storage-access=*, usb=(self), web-share=(self), window-management=(self), xr-spatial-tracking=(self)",
+                    "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+                    "Expect-CT": "max-age=86400, enforce, report-uri=\"https://reports.example.test/ct\"",
+                    "Clear-Site-Data": "\"*\"",
+                    "NEL": "{\"report_to\":\"nel\",\"max_age\":86400,\"include_subdomains\":true,\"success_fraction\":0.0,\"failure_fraction\":1.0}",
+                    "X-Content-Type-Options": "nosniff",
+                    "X-DNS-Prefetch-Control": "off",
+                    "X-Download-Options": "noopen",
+                    "X-Frame-Options": "deny",
+                    "X-Permitted-Cross-Domain-Policies": "none",
+                    "X-Powered-By": "ExampleApp",
+                    "X-XSS-Protection": "1; mode=block",
+                    "Referrer-Policy": "strict-origin-when-cross-origin",
+                    "Server": "ExampleEdge",
+                    "Cross-Origin-Embedder-Policy": "credentialless",
+                    "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+                    "Cross-Origin-Resource-Policy": "same-site"
+                }
+            }
+        }
+    ]
+}

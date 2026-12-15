@@ -1,0 +1,82 @@
+{
+  "group": "permissions-policy",
+  "cases": [
+    {
+      "id": "permissions-mixed-policies",
+      "fn": "permissions_policy",
+      "config": {
+        "autoplay": { "none": true },
+        "camera": {
+          "self": true,
+          "origins": ["http://example.com"]
+        },
+        "fullscreen": { "*": true },
+        "usb": {
+          "origins": [
+            "https://example.com",
+            "https://www.example.com"
+          ]
+        }
+      }
+    },
+    {
+      "id": "permissions-priority-none-over-star",
+      "fn": "permissions_policy",
+      "config": {
+        "accelerometer": {
+          "none": true,
+          "*": true,
+          "self": true,
+          "origins": ["https://example.com"]
+        }
+      }
+    },
+    {
+      "id": "permissions-priority-star-over-self",
+      "fn": "permissions_policy",
+      "config": {
+        "accelerometer": {
+          "*": true,
+          "self": true,
+          "origins": ["https://example.com"]
+        }
+      }
+    },
+    {
+      "id": "permissions-empty-directive-gives-empty-parens",
+      "fn": "permissions_policy",
+      "config": {
+        "accelerometer": {
+          "unknown-flag": true
+        }
+      }
+    },
+    {
+      "id": "permissions-invalid-origins-filtered",
+      "fn": "permissions_policy",
+      "config": {
+        "accelerometer": {
+          "origins": [
+            "  https://example.com  ",
+            "http://^_^.example.com"
+          ]
+        },
+        "autoplay": {
+          "self": true,
+          "origins": [
+            "not a url",
+            "also-not-a-url"
+          ]
+        }
+      }
+    },
+    {
+      "id": "permissions-enable-key-skipped",
+      "fn": "permissions_policy",
+      "config": {
+        "enable": true,
+        "geolocation": { "self": true }
+      }
+    }
+  ]
+}

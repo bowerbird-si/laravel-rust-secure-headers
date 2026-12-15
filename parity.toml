@@ -5,14 +5,14 @@ schema = 1
 [upstream]
 package = "bepsvpt/secure-headers"
 version = "9.1.1"
-commit = "dd972411f9a231259cdd7a66c2d9fa3f1c39858a"     # the full commit SHA of that release
+commit = "dd972411f9a231259cdd7a66c2d9fa3f1c39858a"
 license = "MIT"
 url = "https://github.com/bepsvpt/secure-headers"
 
 [environment]
 # The normative PHP environment, pinned by digest. Fixtures generated elsewhere are not committed.
-image = "dunglas/frankenphp:1.13.1-php8.4-bookworm@sha256:433c1d21d37e256069cd65fbb475cc0d2f75240e49a20584712bbe155b033814"
-php = "8.4"
+image = "dunglas/frankenphp:1.13.1-php8.5-bookworm@sha256:0e36938ef0ec00d872c1cbadecf3fdcea15e445b9d86e0f2fc8ab07ed17686de"
+php = "8.5"
 
 [environment.packages]
 "bepsvpt/secure-headers" = "9.1.1"
@@ -23,19 +23,528 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 78
 source = "self"
 
 [parity]
 level = "partial"
 verified = 2026-12-15
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
+# ---------------------------------------------------------------------------
+# Top-level SecureHeaders serializer and config loading
+# ---------------------------------------------------------------------------
+
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of bepsvpt/secure-headers"
+id = "config.defaults"
+upstream = "Shipped config/secure-headers.php defaults produce the default security headers"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-shipped-defaults",
+]
+
+[[ability]]
+id = "headers.ordering_and_filtering"
+upstream = "SecureHeaders::headers() merges header groups in order and omits disabled or empty headers"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-all-disabled",
+  "conformance/fixtures/headers.json#headers-full-hardened-merge-order",
+]
+
+[[ability]]
+id = "headers.disable_header"
+upstream = "Setting a string header to empty string or null omits it from SecureHeaders::headers()"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-disable-single-header-null-and-empty",
+]
+
+[[ability]]
+id = "headers.from_file"
+upstream = "SecureHeaders::fromFile() loads configuration from a file and errors when missing"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::config_loaders_report_typed_failures",
+  "conformance/fixtures/headers.json#headers-from-file-defaults",
+  "conformance/fixtures/headers.json#headers-from-file-missing",
+]
+
+[[ability]]
+id = "headers.send"
+upstream = "SecureHeaders::send() emits headers via PHP's global header() function"
+status = "diverged"
+core = false
+reason = "Rust HTTP servers have no process-global PHP header() SAPI; apply headers to an HTTP response via SecureHeaders::headers() or SecureHeadersMiddleware."
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+]
+
+# ---------------------------------------------------------------------------
+# Miscellaneous single-value headers
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "header.server"
+upstream = "config('secure-headers.server') -> Server header (default '', omitted when empty)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-shipped-defaults",
+  "conformance/fixtures/headers.json#headers-server-and-x-powered-by",
+]
+
+[[ability]]
+id = "header.x_content_type_options"
+upstream = "config('secure-headers.x-content-type-options') -> X-Content-Type-Options (default 'nosniff')"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-shipped-defaults",
+]
+
+[[ability]]
+id = "header.x_dns_prefetch_control"
+upstream = "config('secure-headers.x-dns-prefetch-control') -> X-DNS-Prefetch-Control (default '')"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-x-dns-prefetch-control-on",
+  "conformance/fixtures/headers.json#headers-x-dns-prefetch-control-off",
+]
+
+[[ability]]
+id = "header.x_download_options"
+upstream = "config('secure-headers.x-download-options') -> X-Download-Options (default 'noopen')"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-shipped-defaults",
+  "conformance/fixtures/headers.json#headers-disable-single-header-null-and-empty",
+]
+
+[[ability]]
+id = "header.x_frame_options"
+upstream = "config('secure-headers.x-frame-options') -> X-Frame-Options (default 'sameorigin')"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-shipped-defaults",
+  "conformance/fixtures/headers.json#headers-full-hardened-merge-order",
+]
+
+[[ability]]
+id = "header.x_permitted_cross_domain_policies"
+upstream = "config('secure-headers.x-permitted-cross-domain-policies') -> X-Permitted-Cross-Domain-Policies (default 'none')"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-shipped-defaults",
+]
+
+[[ability]]
+id = "header.x_powered_by"
+upstream = "config('secure-headers.x-powered-by') and legacy 'x-power-by' -> X-Powered-By (default '')"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::powered_by_falls_back_only_for_a_missing_or_null_modern_key",
+  "conformance/fixtures/headers.json#headers-server-and-x-powered-by",
+  "conformance/fixtures/headers.json#headers-x-power-by-legacy-alias",
+  "conformance/fixtures/headers.json#headers-x-powered-by-overrides-legacy-alias",
+]
+
+[[ability]]
+id = "header.x_xss_protection"
+upstream = "config('secure-headers.x-xss-protection') -> X-XSS-Protection (default '')"
+status = "diverged"
+core = false
+reason = "Emits X-XSS-Protection: 0 when configured to \"0\" (only empty strings omit the header), whereas PHP array_filter drops \"0\" as falsy."
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::xss_zero_is_explicitly_emitted_in_rust",
+  "conformance/fixtures/headers.json#headers-x-xss-protection-block",
+  "conformance/fixtures/headers.json#headers-x-xss-protection-zero-php-filter",
+]
+
+[[ability]]
+id = "header.referrer_policy"
+upstream = "config('secure-headers.referrer-policy') -> Referrer-Policy (default 'no-referrer')"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-shipped-defaults",
+  "conformance/fixtures/headers.json#headers-full-hardened-merge-order",
+]
+
+[[ability]]
+id = "header.cross_origin_embedder_policy"
+upstream = "config('secure-headers.cross-origin-embedder-policy') -> Cross-Origin-Embedder-Policy (default 'unsafe-none')"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-cross-origin-hardened",
+  "conformance/fixtures/headers.json#headers-cross-origin-unset",
+]
+
+[[ability]]
+id = "header.cross_origin_opener_policy"
+upstream = "config('secure-headers.cross-origin-opener-policy') -> Cross-Origin-Opener-Policy (default 'unsafe-none')"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-cross-origin-hardened",
+  "conformance/fixtures/headers.json#headers-cross-origin-unset",
+]
+
+[[ability]]
+id = "header.cross_origin_resource_policy"
+upstream = "config('secure-headers.cross-origin-resource-policy') -> Cross-Origin-Resource-Policy (default 'cross-origin')"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-cross-origin-hardened",
+  "conformance/fixtures/headers.json#headers-cross-origin-unset",
+]
+
+# ---------------------------------------------------------------------------
+# Content-Security-Policy (ContentSecurityPolicyBuilder)
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "csp.enable_and_report_only"
+upstream = "csp.enable and csp.report-only toggle Content-Security-Policy vs Content-Security-Policy-Report-Only"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-csp-enforced",
+  "conformance/fixtures/headers.json#headers-csp-report-only",
+  "conformance/fixtures/headers.json#headers-csp-disabled",
+]
+
+[[ability]]
+id = "csp.directives"
+upstream = "ContentSecurityPolicyBuilder whitelists all 21 fetch/document/navigation directives and ignores unknown directives"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
+  "conformance/fixtures/csp.json#csp-empty-directives",
+  "conformance/fixtures/csp.json#csp-unknown-directive-ignored",
+  "conformance/fixtures/csp.json#csp-all-21-whitelisted-directives",
+]
+
+[[ability]]
+id = "csp.none_short_circuit"
+upstream = "Setting none => true on a CSP directive emits 'none' and ignores all other sources"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
+  "conformance/fixtures/csp.json#csp-none-short-circuit",
+]
+
+[[ability]]
+id = "csp.keywords"
+upstream = "CSP keywords (self, unsafe-inline, unsafe-eval, wasm-unsafe-eval, unsafe-hashes, strict-dynamic, report-sample, unsafe-allow-redirects) are quoted"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
+  "conformance/fixtures/csp.json#csp-all-keywords",
+  "conformance/fixtures/csp.json#csp-strict-dynamic-with-fallback",
+]
+
+[[ability]]
+id = "csp.schemes"
+upstream = "CSP schemes are trimmed and normalized with a trailing colon"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
+  "conformance/fixtures/csp.json#csp-schemes-colon-normalization",
+]
+
+[[ability]]
+id = "csp.hashes"
+upstream = "CSP hashes support sha256, sha384, and sha512 with base64 validation and skip unknown algorithms or invalid base64"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::csp_skips_invalid_base64_and_deduplicates_normalized_source_tokens",
+  "conformance/fixtures/csp.json#csp-hashes-valid-and-invalid",
+]
+
+[[ability]]
+id = "csp.nonces"
+upstream = "CSP directive nonces validate base64 and emit 'nonce-<value>'"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::csp_skips_invalid_base64_and_deduplicates_normalized_source_tokens",
+  "conformance/fixtures/csp.json#csp-nonces-valid-and-invalid",
+]
+
+[[ability]]
+id = "csp.allow"
+upstream = "CSP allowlist entries are emitted after keywords, schemes, hashes, and nonces"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
+  "conformance/fixtures/csp.json#csp-source-ordering-within-directive",
+]
+
+[[ability]]
+id = "csp.sandbox"
+upstream = "CSP sandbox directive with enable toggle and all 14 whitelisted allow-* flags"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
+  "conformance/fixtures/csp.json#csp-sandbox-empty",
+  "conformance/fixtures/csp.json#csp-sandbox-all-14-flags",
+  "conformance/fixtures/csp.json#csp-sandbox-disabled",
+]
+
+[[ability]]
+id = "csp.trusted_types"
+upstream = "CSP require-trusted-types-for ('script') and trusted-types (enable, none, policies, allow-duplicates)"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
+  "conformance/fixtures/csp.json#csp-require-trusted-types-for-script",
+  "conformance/fixtures/csp.json#csp-trusted-types-empty",
+  "conformance/fixtures/csp.json#csp-trusted-types-policies-and-duplicates",
+  "conformance/fixtures/csp.json#csp-trusted-types-none-overrides",
+]
+
+[[ability]]
+id = "csp.boolean_directives"
+upstream = "CSP block-all-mixed-content and upgrade-insecure-requests directives"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
+  "conformance/fixtures/csp.json#csp-boolean-and-reporting-directives",
+  "conformance/fixtures/csp.json#csp-full-section-ordering",
+]
+
+[[ability]]
+id = "csp.reporting"
+upstream = "CSP report-to and report-uri directives"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
+  "conformance/fixtures/csp.json#csp-boolean-and-reporting-directives",
+  "conformance/fixtures/csp.json#csp-full-section-ordering",
+]
+
+# ---------------------------------------------------------------------------
+# Strict-Transport-Security (StrictTransportSecurityBuilder)
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "hsts.policy"
+upstream = "StrictTransportSecurityBuilder serializes max-age (clamping negative to 0), includeSubDomains, and preload"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::hsts",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::hsts_audit_checks_age_subdomains_and_flag_independently",
+  "conformance/fixtures/hsts.json#hsts-default-max-age",
+  "conformance/fixtures/hsts.json#hsts-negative-max-age-clamped",
+  "conformance/fixtures/hsts.json#hsts-full-preload-compliant",
+  "conformance/fixtures/headers.json#headers-hsts-enabled",
+]
+
+# ---------------------------------------------------------------------------
+# Permissions-Policy (PermissionsPolicyBuilder)
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "permissions_policy.defaults_and_directives"
+upstream = "PermissionsPolicyBuilder serializes all 36 shipped defaults and custom directives with priority none > * > (self origins)"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::permissions_policy",
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-shipped-defaults",
+  "conformance/fixtures/headers.json#headers-permissions-policy-disabled",
+  "conformance/fixtures/permissions-policy.json#permissions-mixed-policies",
+  "conformance/fixtures/permissions-policy.json#permissions-priority-none-over-star",
+  "conformance/fixtures/permissions-policy.json#permissions-priority-star-over-self",
+  "conformance/fixtures/permissions-policy.json#permissions-empty-directive-gives-empty-parens",
+]
+
+[[ability]]
+id = "permissions_policy.origins_validation"
+upstream = "PermissionsPolicyBuilder trims origins, validates URLs, quotes valid origins, and skips invalid ones"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::permissions_policy",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::http_url_validation_matches_php_authority_edge_cases",
+  "conformance/fixtures/permissions-policy.json#permissions-invalid-origins-filtered",
+]
+
+# ---------------------------------------------------------------------------
+# Clear-Site-Data (ClearSiteDataBuilder)
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "clear_site_data.policy"
+upstream = "ClearSiteDataBuilder serializes all ('\"*\"') or whitelisted cache, clientHints, cookies, storage, and executionContexts"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::clear_site_data",
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/clear-site-data.json#clear-site-data-all",
+  "conformance/fixtures/clear-site-data.json#clear-site-data-all-five",
+  "conformance/fixtures/clear-site-data.json#clear-site-data-unknown-key-ignored",
+  "conformance/fixtures/headers.json#headers-clear-site-data-enabled",
+]
+
+# ---------------------------------------------------------------------------
+# Expect-CT (ExpectCertificateTransparencyBuilder)
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "expect_ct.policy"
+upstream = "ExpectCertificateTransparencyBuilder (disabled by default, deprecated) serializes max-age, enforce, and validated report-uri"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::expect_ct",
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/expect-ct.json#expect-ct-default",
+  "conformance/fixtures/expect-ct.json#expect-ct-full",
+  "conformance/fixtures/expect-ct.json#expect-ct-negative-max-age-clamped",
+  "conformance/fixtures/expect-ct.json#expect-ct-invalid-report-uri-omitted",
+  "conformance/fixtures/headers.json#headers-expect-ct-enabled",
+]
+
+# ---------------------------------------------------------------------------
+# Reporting-Endpoints and Network Error Logging (NEL)
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "reporting.endpoints"
+upstream = "config('secure-headers.reporting') -> Reporting-Endpoints header"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "conformance/fixtures/headers.json#headers-reporting-endpoints",
+]
+
+[[ability]]
+id = "nel.policy"
+upstream = "config('secure-headers.nel') -> NEL JSON header with snake_case keys and preserved zero fractions"
+status = "covered"
+core = false
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::nel_preserves_sparse_key_order_and_php_json_escaping",
+  "conformance/fixtures/headers.json#headers-nel-enabled-empty-report-to-omitted",
+  "conformance/fixtures/headers.json#headers-nel-enabled-defaults",
+  "conformance/fixtures/headers.json#headers-nel-enabled-custom",
+]
+
+# ---------------------------------------------------------------------------
+# Nonce helper and lifecycle
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "nonce.generate_and_attach"
+upstream = "SecureHeaders::nonce($target) and csp_nonce($target) generate a base64 nonce and attach it to script-src or style-src"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::nonces",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::nonce_generation_is_thread_safe_and_base64_encoded",
+  "conformance/fixtures/nonce-lifecycle.json#nonce-script-single",
+  "conformance/fixtures/nonce-lifecycle.json#nonce-style-helper",
+  "conformance/fixtures/nonce-lifecycle.json#nonce-both-script-and-style",
+]
+
+[[ability]]
+id = "nonce.remove_and_clear"
+upstream = "SecureHeaders::removeNonce($target, $nonce) removes nonces globally, by target, or by value, and nonces do not leak across requests"
+status = "covered"
+core = true
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::nonces",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::nonce_stores_remove_clear_and_keep_requests_isolated",
+  "conformance/fixtures/nonce-lifecycle.json#nonce-remove-all",
+  "conformance/fixtures/nonce-lifecycle.json#nonce-remove-target",
+  "conformance/fixtures/nonce-lifecycle.json#nonce-remove-specific",
+  "conformance/fixtures/nonce-lifecycle.json#nonce-cleared-on-destruct",
+]
+
+# ---------------------------------------------------------------------------
+# Laravel adapter (middleware, service provider, views)
+# ---------------------------------------------------------------------------
+
+[[ability]]
+id = "middleware.apply_headers"
+upstream = "SecureHeadersMiddleware runs the downstream handler, applies generated headers to the response, and preserves unrelated headers"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.register_and_boot"
+upstream = "SecureHeadersServiceProvider registers secure-headers configuration and services"
+status = "planned"
+core = true
+
+[[ability]]
+id = "provider.publish_config"
+upstream = "SecureHeadersServiceProvider publishes config/secure-headers.php via vendor:publish"
+status = "diverged"
+core = false
+reason = "Laravel for Rust configures typed SecureHeadersConfig sections in Rust code or JSON/environment settings instead of publishing a PHP config file via vendor:publish."
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+]
+
+[[ability]]
+id = "provider.lumen_support"
+upstream = "SecureHeadersServiceProvider::bootLumen() configures Lumen applications"
+status = "diverged"
+core = false
+reason = "Laravel for Rust has no separate Lumen framework; SecureHeadersServiceProvider works directly with Laravel for Rust applications."
+tests = [
+  "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+]
+
+[[ability]]
+id = "views.csp_nonce_helper"
+upstream = "Global csp_nonce() helper exposes per-request CSP nonces inside templates and views"
 status = "planned"
 core = true

@@ -1,0 +1,62 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "bepsvpt/secure-headers": "9.1.1"
+        }
+    },
+    "group": "nonce-lifecycle",
+    "cases": [
+        {
+            "id": "nonce-script-single",
+            "out": {
+                "nonce_len": 24,
+                "nonce_valid_base64": true,
+                "has_csp": true,
+                "matches_expected_format": true
+            }
+        },
+        {
+            "id": "nonce-style-helper",
+            "out": {
+                "nonce_len": 24,
+                "nonce_valid_base64": true,
+                "has_csp": true,
+                "matches_expected_format": true
+            }
+        },
+        {
+            "id": "nonce-both-script-and-style",
+            "out": {
+                "distinct": true,
+                "matches_expected_format": true
+            }
+        },
+        {
+            "id": "nonce-remove-all",
+            "out": {
+                "has_csp": false
+            }
+        },
+        {
+            "id": "nonce-remove-target",
+            "out": {
+                "matches_expected_format": true
+            }
+        },
+        {
+            "id": "nonce-remove-specific",
+            "out": {
+                "matches_expected_format": true
+            }
+        },
+        {
+            "id": "nonce-cleared-on-destruct",
+            "out": {
+                "first_matches": true,
+                "second_omits_csp": true
+            }
+        }
+    ]
+}

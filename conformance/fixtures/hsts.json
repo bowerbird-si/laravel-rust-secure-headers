@@ -1,0 +1,40 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "bepsvpt/secure-headers": "9.1.1"
+        }
+    },
+    "group": "hsts",
+    "cases": [
+        {
+            "id": "hsts-default-max-age",
+            "out": "max-age=31536000"
+        },
+        {
+            "id": "hsts-custom-max-age",
+            "out": "max-age=1440"
+        },
+        {
+            "id": "hsts-zero-max-age",
+            "out": "max-age=0"
+        },
+        {
+            "id": "hsts-negative-max-age-clamped",
+            "out": "max-age=0"
+        },
+        {
+            "id": "hsts-include-subdomains",
+            "out": "max-age=1440; includeSubDomains"
+        },
+        {
+            "id": "hsts-preload-only",
+            "out": "max-age=1440; preload"
+        },
+        {
+            "id": "hsts-full-preload-compliant",
+            "out": "max-age=31536000; includeSubDomains; preload"
+        }
+    ]
+}

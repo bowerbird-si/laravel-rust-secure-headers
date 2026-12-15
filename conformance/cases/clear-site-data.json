@@ -1,0 +1,53 @@
+{
+  "group": "clear-site-data",
+  "cases": [
+    {
+      "id": "clear-site-data-empty",
+      "fn": "clear_site_data",
+      "config": {}
+    },
+    {
+      "id": "clear-site-data-all",
+      "fn": "clear_site_data",
+      "config": {
+        "all": true,
+        "cache": true
+      }
+    },
+    {
+      "id": "clear-site-data-subset",
+      "fn": "clear_site_data",
+      "config": {
+        "cache": true,
+        "storage": true
+      }
+    },
+    {
+      "id": "clear-site-data-client-hints-and-execution-contexts",
+      "fn": "clear_site_data",
+      "config": {
+        "clientHints": true,
+        "executionContexts": true
+      }
+    },
+    {
+      "id": "clear-site-data-all-five",
+      "fn": "clear_site_data",
+      "config": {
+        "cache": true,
+        "clientHints": true,
+        "cookies": true,
+        "storage": true,
+        "executionContexts": true
+      }
+    },
+    {
+      "id": "clear-site-data-unknown-key-ignored",
+      "fn": "clear_site_data",
+      "config": {
+        "cache": true,
+        "unknownTarget": true
+      }
+    }
+  ]
+}

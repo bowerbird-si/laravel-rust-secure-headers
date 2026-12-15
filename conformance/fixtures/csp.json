@@ -1,0 +1,88 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "bepsvpt/secure-headers": "9.1.1"
+        }
+    },
+    "group": "csp",
+    "cases": [
+        {
+            "id": "csp-empty-directives",
+            "out": ""
+        },
+        {
+            "id": "csp-unknown-directive-ignored",
+            "out": "default-src 'self'"
+        },
+        {
+            "id": "csp-all-21-whitelisted-directives",
+            "out": "base-uri 'self'; child-src 'self'; connect-src 'self'; default-src 'self'; fenced-frame-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'self'; frame-src 'self'; img-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; prefetch-src 'self'; script-src 'self'; script-src-attr 'none'; script-src-elem 'self'; style-src 'self'; style-src-attr 'none'; style-src-elem 'self'; worker-src 'self'"
+        },
+        {
+            "id": "csp-none-short-circuit",
+            "out": "object-src 'none'"
+        },
+        {
+            "id": "csp-all-keywords",
+            "out": "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' 'unsafe-hashes' 'strict-dynamic' 'report-sample' 'unsafe-allow-redirects'"
+        },
+        {
+            "id": "csp-strict-dynamic-with-fallback",
+            "out": "base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' 'strict-dynamic' 'report-sample' https: 'nonce-Mzk3Nzg4MTcwMiw2MjQ3MTQ3OTk=' https://cdn.example.com"
+        },
+        {
+            "id": "csp-schemes-colon-normalization",
+            "out": "img-src https: blob: data: wss:"
+        },
+        {
+            "id": "csp-hashes-valid-and-invalid",
+            "out": "script-src 'self' 'sha256-eAhF1Kdccp0BTXM6nMW7SYBdV0c3fZwzcC177TQ692g=' 'sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC' 'sha512-z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg=='"
+        },
+        {
+            "id": "csp-nonces-valid-and-invalid",
+            "out": "script-src 'nonce-Mzk3Nzg4MTcwMiw2MjQ3MTQ3OTk=' 'nonce-oYvCFuvmnmawgMYMpObFBw' 'nonce-JTDEJ1tJpkGVoRUcTBE9s6EbWk0sVDYtLrZ909/1KRzJcxGE'"
+        },
+        {
+            "id": "csp-source-ordering-within-directive",
+            "out": "script-src 'self' 'report-sample' https: 'sha256-eAhF1Kdccp0BTXM6nMW7SYBdV0c3fZwzcC177TQ692g=' 'nonce-Mzk3Nzg4MTcwMiw2MjQ3MTQ3OTk=' https://cdn.example.com https://*.example.test"
+        },
+        {
+            "id": "csp-sandbox-empty",
+            "out": "sandbox"
+        },
+        {
+            "id": "csp-sandbox-all-14-flags",
+            "out": "sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols"
+        },
+        {
+            "id": "csp-sandbox-disabled",
+            "out": ""
+        },
+        {
+            "id": "csp-require-trusted-types-for-script",
+            "out": "require-trusted-types-for 'script'"
+        },
+        {
+            "id": "csp-trusted-types-empty",
+            "out": "trusted-types"
+        },
+        {
+            "id": "csp-trusted-types-policies-and-duplicates",
+            "out": "trusted-types one two 'allow-duplicates'"
+        },
+        {
+            "id": "csp-trusted-types-none-overrides",
+            "out": "trusted-types 'none'"
+        },
+        {
+            "id": "csp-boolean-and-reporting-directives",
+            "out": "block-all-mixed-content; upgrade-insecure-requests; report-to csp-endpoint; report-uri https://reports.example.test/csp /csp-violation-report"
+        },
+        {
+            "id": "csp-full-section-ordering",
+            "out": "base-uri 'self'; default-src 'none'; img-src 'self' data: https: https://media.example.com; script-src 'self' 'strict-dynamic' 'nonce-Mzk3Nzg4MTcwMiw2MjQ3MTQ3OTk='; style-src 'self' https://styles.example.com; sandbox allow-forms allow-scripts; require-trusted-types-for 'script'; trusted-types default app-policy; block-all-mixed-content; upgrade-insecure-requests; report-to csp-endpoint; report-uri https://reports.example.test/csp"
+        }
+    ]
+}

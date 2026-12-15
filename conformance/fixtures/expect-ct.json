@@ -1,0 +1,40 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "bepsvpt/secure-headers": "9.1.1"
+        }
+    },
+    "group": "expect-ct",
+    "cases": [
+        {
+            "id": "expect-ct-default",
+            "out": "max-age=2147483648"
+        },
+        {
+            "id": "expect-ct-max-age-only",
+            "out": "max-age=1440"
+        },
+        {
+            "id": "expect-ct-enforce",
+            "out": "max-age=1440, enforce"
+        },
+        {
+            "id": "expect-ct-report-uri",
+            "out": "max-age=1440, report-uri=\"https://ct.example.com/report\""
+        },
+        {
+            "id": "expect-ct-full",
+            "out": "max-age=1440, enforce, report-uri=\"https://ct.example.com/report\""
+        },
+        {
+            "id": "expect-ct-negative-max-age-clamped",
+            "out": "max-age=0"
+        },
+        {
+            "id": "expect-ct-invalid-report-uri-omitted",
+            "out": "max-age=86400"
+        }
+    ]
+}

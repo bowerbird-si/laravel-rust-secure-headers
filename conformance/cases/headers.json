@@ -1,0 +1,310 @@
+{
+  "group": "headers",
+  "cases": [
+    {
+      "id": "headers-shipped-defaults",
+      "fn": "headers",
+      "base": "defaults"
+    },
+    {
+      "id": "headers-from-file-defaults",
+      "fn": "from_file_defaults"
+    },
+    {
+      "id": "headers-from-file-missing",
+      "fn": "from_file_missing"
+    },
+    {
+      "id": "headers-all-disabled",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "server": "",
+        "x-content-type-options": "",
+        "x-dns-prefetch-control": "",
+        "x-download-options": "",
+        "x-frame-options": "",
+        "x-permitted-cross-domain-policies": "",
+        "x-powered-by": "",
+        "x-xss-protection": "",
+        "referrer-policy": "",
+        "cross-origin-embedder-policy": "",
+        "cross-origin-opener-policy": "",
+        "cross-origin-resource-policy": "",
+        "clear-site-data": { "enable": false },
+        "hsts": { "enable": false },
+        "reporting": [],
+        "nel": { "enable": false },
+        "expect-ct": { "enable": false },
+        "permissions-policy": { "enable": false },
+        "csp": { "enable": false }
+      }
+    },
+    {
+      "id": "headers-disable-single-header-null-and-empty",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "x-download-options": null,
+        "x-frame-options": ""
+      }
+    },
+    {
+      "id": "headers-server-and-x-powered-by",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "server": "ExampleServer",
+        "x-powered-by": "ExampleEngine"
+      }
+    },
+    {
+      "id": "headers-x-power-by-legacy-alias",
+      "fn": "headers",
+      "base": "defaults",
+      "unset": ["x-powered-by"],
+      "config": {
+        "x-power-by": "LegacyEngine"
+      }
+    },
+    {
+      "id": "headers-x-powered-by-overrides-legacy-alias",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "x-powered-by": "ModernEngine",
+        "x-power-by": "LegacyEngine"
+      }
+    },
+    {
+      "id": "headers-x-dns-prefetch-control-on",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "x-dns-prefetch-control": "on"
+      }
+    },
+    {
+      "id": "headers-x-dns-prefetch-control-off",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "x-dns-prefetch-control": "off"
+      }
+    },
+    {
+      "id": "headers-x-xss-protection-block",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "x-xss-protection": "1; mode=block"
+      }
+    },
+    {
+      "id": "headers-x-xss-protection-zero-php-filter",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "x-xss-protection": "0"
+      }
+    },
+    {
+      "id": "headers-cross-origin-hardened",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "cross-origin-embedder-policy": "require-corp",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-origin"
+      }
+    },
+    {
+      "id": "headers-cross-origin-unset",
+      "fn": "headers",
+      "base": "defaults",
+      "unset": [
+        "cross-origin-embedder-policy",
+        "cross-origin-opener-policy",
+        "cross-origin-resource-policy"
+      ]
+    },
+    {
+      "id": "headers-reporting-endpoints",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "reporting": {
+          "nel": "https://reports.example.test/nel",
+          "csp": "https://reports.example.test/csp"
+        }
+      }
+    },
+    {
+      "id": "headers-nel-enabled-empty-report-to-omitted",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "nel": {
+          "enable": true,
+          "report-to": ""
+        }
+      }
+    },
+    {
+      "id": "headers-nel-enabled-defaults",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "nel": {
+          "enable": true,
+          "report-to": "nel-endpoint"
+        }
+      }
+    },
+    {
+      "id": "headers-nel-enabled-custom",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "nel": {
+          "enable": true,
+          "report-to": "nel-endpoint",
+          "max-age": 3600,
+          "include-subdomains": true,
+          "success-fraction": 0.25,
+          "failure-fraction": 0.01
+        }
+      }
+    },
+    {
+      "id": "headers-csp-enforced",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "csp": {
+          "enable": true,
+          "report-only": false,
+          "default-src": { "self": true }
+        }
+      }
+    },
+    {
+      "id": "headers-csp-report-only",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "csp": {
+          "enable": true,
+          "report-only": true,
+          "default-src": { "self": true }
+        }
+      }
+    },
+    {
+      "id": "headers-csp-disabled",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "csp": {
+          "enable": false,
+          "default-src": { "self": true }
+        }
+      }
+    },
+    {
+      "id": "headers-hsts-enabled",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "hsts": {
+          "enable": true,
+          "max-age": 31536000,
+          "include-sub-domains": true,
+          "preload": true
+        }
+      }
+    },
+    {
+      "id": "headers-expect-ct-enabled",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "expect-ct": {
+          "enable": true,
+          "max-age": 86400,
+          "enforce": true,
+          "report-uri": "https://ct.example.test/report"
+        }
+      }
+    },
+    {
+      "id": "headers-clear-site-data-enabled",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "clear-site-data": {
+          "enable": true
+        }
+      }
+    },
+    {
+      "id": "headers-permissions-policy-disabled",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "permissions-policy": {
+          "enable": false
+        }
+      }
+    },
+    {
+      "id": "headers-full-hardened-merge-order",
+      "fn": "headers",
+      "base": "defaults",
+      "config": {
+        "server": "ExampleEdge",
+        "x-dns-prefetch-control": "off",
+        "x-frame-options": "deny",
+        "x-powered-by": "ExampleApp",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "cross-origin-embedder-policy": "credentialless",
+        "cross-origin-opener-policy": "same-origin-allow-popups",
+        "cross-origin-resource-policy": "same-site",
+        "reporting": {
+          "csp": "https://reports.example.test/csp",
+          "nel": "https://reports.example.test/nel"
+        },
+        "nel": {
+          "enable": true,
+          "report-to": "nel",
+          "include-subdomains": true
+        },
+        "hsts": {
+          "enable": true,
+          "max-age": 63072000,
+          "include-sub-domains": true,
+          "preload": true
+        },
+        "expect-ct": {
+          "enable": true,
+          "max-age": 86400,
+          "enforce": true,
+          "report-uri": "https://reports.example.test/ct"
+        },
+        "clear-site-data": {
+          "enable": true,
+          "all": true
+        },
+        "csp": {
+          "enable": true,
+          "upgrade-insecure-requests": true,
+          "report-to": "csp",
+          "default-src": { "none": true },
+          "script-src": { "self": true, "strict-dynamic": true },
+          "style-src": { "self": true }
+        }
+      }
+    }
+  ]
+}

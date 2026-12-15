@@ -1,0 +1,53 @@
+{
+  "group": "expect-ct",
+  "cases": [
+    {
+      "id": "expect-ct-default",
+      "fn": "expect_ct",
+      "config": {}
+    },
+    {
+      "id": "expect-ct-max-age-only",
+      "fn": "expect_ct",
+      "config": { "max-age": 1440 }
+    },
+    {
+      "id": "expect-ct-enforce",
+      "fn": "expect_ct",
+      "config": {
+        "max-age": 1440,
+        "enforce": true
+      }
+    },
+    {
+      "id": "expect-ct-report-uri",
+      "fn": "expect_ct",
+      "config": {
+        "max-age": 1440,
+        "report-uri": "https://ct.example.com/report"
+      }
+    },
+    {
+      "id": "expect-ct-full",
+      "fn": "expect_ct",
+      "config": {
+        "max-age": 1440,
+        "enforce": true,
+        "report-uri": "https://ct.example.com/report"
+      }
+    },
+    {
+      "id": "expect-ct-negative-max-age-clamped",
+      "fn": "expect_ct",
+      "config": { "max-age": -666 }
+    },
+    {
+      "id": "expect-ct-invalid-report-uri-omitted",
+      "fn": "expect_ct",
+      "config": {
+        "max-age": 86400,
+        "report-uri": "not-a-valid-uri"
+      }
+    }
+  ]
+}

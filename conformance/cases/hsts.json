@@ -1,0 +1,50 @@
+{
+  "group": "hsts",
+  "cases": [
+    {
+      "id": "hsts-default-max-age",
+      "fn": "hsts",
+      "config": {}
+    },
+    {
+      "id": "hsts-custom-max-age",
+      "fn": "hsts",
+      "config": { "max-age": 1440 }
+    },
+    {
+      "id": "hsts-zero-max-age",
+      "fn": "hsts",
+      "config": { "max-age": 0 }
+    },
+    {
+      "id": "hsts-negative-max-age-clamped",
+      "fn": "hsts",
+      "config": { "max-age": -666 }
+    },
+    {
+      "id": "hsts-include-subdomains",
+      "fn": "hsts",
+      "config": {
+        "max-age": 1440,
+        "include-sub-domains": true
+      }
+    },
+    {
+      "id": "hsts-preload-only",
+      "fn": "hsts",
+      "config": {
+        "max-age": 1440,
+        "preload": true
+      }
+    },
+    {
+      "id": "hsts-full-preload-compliant",
+      "fn": "hsts",
+      "config": {
+        "max-age": 31536000,
+        "include-sub-domains": true,
+        "preload": true
+      }
+    }
+  ]
+}
