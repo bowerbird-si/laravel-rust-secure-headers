@@ -462,8 +462,17 @@ fn directive_sources(
         }
     }
     // NonceStore validates nonces when they are registered.
-    for nonce in request_nonces.unwrap_or(&directive.nonces) {
-        tokens.insert(format!("'nonce-{nonce}'"));
+    if let Some(store_nonces) = request_nonces {
+        if !directive.nonces.is_empty() && store_nonces.is_empty() {
+            return Err(invalid(header, "nonces"));
+        }
+        for nonce in store_nonces {
+            tokens.insert(format!("'nonce-{nonce}'"));
+        }
+    } else {
+        for nonce in &directive.nonces {
+            tokens.insert(format!("'nonce-{nonce}'"));
+        }
     }
     for source in &directive.allow {
         let source = csp_token(header, "allow", source, false)?;

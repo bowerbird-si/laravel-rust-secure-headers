@@ -41,7 +41,7 @@ Assets protected:
 ### 4. Predictable or cross-request leaked CSP nonces
 
 - **Threat:** Low-entropy nonces or a process-global static nonce list in an async server would allow an attacker to guess a nonce or reuse a nonce generated for another user's request.
-- **Mitigation:** Production nonces come from 16 bytes (128 bits) of OS CSPRNG entropy via `getrandom`, standard-base64 encoded to 24 ASCII characters. Each request handled by `SecureHeadersMiddleware` creates a fresh `Arc<NonceStore>` stored only in a `tokio::task_local!` scope and the request's `CspNonces` extension; the serializer uses that store in place of configured `script-src` and `style-src` nonce lists. Calling `csp_nonce()` outside an active scope returns `AdapterError::MissingRequestNonceScope`. Deterministic generators (`FixedNonceGenerator`, `FnNonceGenerator`) are explicit opt-in test hooks.
+- **Mitigation:** Production nonces come from 16 bytes (128 bits) of OS CSPRNG entropy via `getrandom`, standard-base64 encoded to 24 ASCII characters. Each request handled by `SecureHeadersMiddleware` creates a fresh `Arc<NonceStore>` stored only in a `tokio::task_local!` scope and the request's `CspNonces` extension; the serializer uses that store in place of configured `script-src` and `style-src` nonce lists and fails closed with `SecureHeadersError::InvalidHeaderValue` if a directive had configured static nonces while the request store is empty. Calling `csp_nonce()` outside an active scope returns `AdapterError::MissingRequestNonceScope`. Deterministic generators (`FixedNonceGenerator`, `FnNonceGenerator`) are explicit opt-in test hooks.
 
 ### 5. HTML attribute escaping mismatch for base64 nonces
 

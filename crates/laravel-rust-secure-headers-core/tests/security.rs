@@ -439,10 +439,8 @@ fn deterministic_generators_can_be_injected() {
 
 #[test]
 fn nonce_stores_remove_clear_and_keep_requests_isolated() {
-    let serializer = SecureHeaders::from_json_str(
-        r#"{"csp":{"enable":true,"script-src":{"self":true,"nonces":["ZA=="]},"style-src":{"nonces":["ZA=="]}}}"#,
-    )
-    .unwrap();
+    let serializer =
+        SecureHeaders::from_json_str(r#"{"csp":{"enable":true,"script-src":{"self":true}}}"#).unwrap();
     let first = NonceStore::default();
     let second = NonceStore::default();
 
@@ -474,6 +472,61 @@ fn nonce_stores_remove_clear_and_keep_requests_isolated() {
     assert_eq!(second.nonces(Style), ["ZA=="]);
     second.remove(None, Some("ignored"));
     assert!(second.nonces(Style).is_empty());
+}
+
+#[test]
+fn empty_request_nonce_store_fails_closed_for_configured_nonce_policies() {
+    let empty_store = NonceStore::default();
+
+    // Nonce-only directive must fail closed instead of dropping the CSP header.
+    let nonce_only =
+        SecureHeaders::from_json_str(r#"{"csp":{"enable":true,"script-src":{"nonces":["ZA=="]}}}"#).unwrap();
+    assert!(matches!(
+        nonce_only.headers_with_nonces(&empty_store),
+        Err(SecureHeadersError::InvalidHeaderValue {
+            header: "Content-Security-Policy",
+            field: "nonces"
+        })
+    ));
+    assert!(matches!(
+        nonce_only.headers(),
+        Err(SecureHeadersError::InvalidHeaderValue {
+            header: "Content-Security-Policy",
+            field: "nonces"
+        })
+    ));
+
+    // Nonce paired with 'unsafe-inline' must fail closed instead of activating 'unsafe-inline'.
+    let with_unsafe_inline = SecureHeaders::from_json_str(
+        r#"{"csp":{"enable":true,"script-src":{"unsafe-inline":true,"nonces":["ZA=="]}}}"#,
+    )
+    .unwrap();
+    assert!(matches!(
+        with_unsafe_inline.headers_with_nonces(&empty_store),
+        Err(SecureHeadersError::InvalidHeaderValue {
+            header: "Content-Security-Policy",
+            field: "nonces"
+        })
+    ));
+
+    // Nonce-only style-src also fails closed when request store has no style nonces.
+    let style_only =
+        SecureHeaders::from_json_str(r#"{"csp":{"enable":true,"style-src":{"nonces":["ZA=="]}}}"#).unwrap();
+    assert!(matches!(
+        style_only.headers_with_nonces(&empty_store),
+        Err(SecureHeadersError::InvalidHeaderValue {
+            header: "Content-Security-Policy",
+            field: "nonces"
+        })
+    ));
+
+    // Once the request store supplies a fresh nonce, replacement succeeds without leaking the static literal.
+    let populated = NonceStore::default();
+    populated.add(Script, "YQ==").unwrap();
+    assert_eq!(
+        with_unsafe_inline.headers_with_nonces(&populated).unwrap()[CSP],
+        "script-src 'unsafe-inline' 'nonce-YQ=='"
+    );
 }
 
 #[test]

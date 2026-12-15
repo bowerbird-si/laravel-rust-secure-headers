@@ -70,8 +70,9 @@ tests = [
 [[ability]]
 id = "headers.from_file"
 upstream = "SecureHeaders::fromFile() loads configuration from a file and errors when missing"
-status = "covered"
+status = "diverged"
 core = false
+reason = "Loads JSON configuration files instead of PHP files, requires a regular file opened non-blockingly on Unix, and caps reads at 1 MiB (MAX_CONFIG_FILE_BYTES)."
 tests = [
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
   "crates/laravel-rust-secure-headers-core/tests/security.rs::config_loaders_report_typed_failures",
@@ -260,10 +261,12 @@ tests = [
 [[ability]]
 id = "csp.none_short_circuit"
 upstream = "Setting none => true on a CSP directive emits 'none' and ignores all other sources"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Emits 'none' for valid configurations, but validates all directive fields (rejecting control bytes, non-ASCII, separators, and malformed nonces or hashes) even when none is true."
 tests = [
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::rejects_non_ascii_and_controls_throughout_csp_even_in_overridden_values",
   "conformance/fixtures/csp.json#csp-none-short-circuit",
 ]
 
@@ -281,10 +284,12 @@ tests = [
 [[ability]]
 id = "csp.schemes"
 upstream = "CSP schemes are trimmed and normalized with a trailing colon"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Rejects non-ASCII, control bytes, and separators in schemes, and deduplicates identical colon-normalized schemes in first-seen order."
 tests = [
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::csp_deduplicates_normalized_source_tokens",
   "conformance/fixtures/csp.json#csp-schemes-colon-normalization",
 ]
 
@@ -306,11 +311,12 @@ id = "csp.nonces"
 upstream = "CSP directive nonces validate base64 and emit 'nonce-<value>'"
 status = "diverged"
 core = true
-reason = "Fails closed with InvalidHeaderValue on non-canonical or malformed configured base64 nonces and deduplicates identical nonces. PHP skips invalid nonces."
+reason = "Fails closed with InvalidHeaderValue on non-canonical or malformed configured base64 nonces, fails closed if SecureHeaders receives an empty request store for a directive with configured static nonces, and deduplicates identical nonces."
 tests = [
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp_nonces_fail_closed_and_valid_nonces_match_php",
   "crates/laravel-rust-secure-headers-core/tests/security.rs::csp_deduplicates_normalized_source_tokens",
   "crates/laravel-rust-secure-headers-core/tests/security.rs::nonce_stores_remove_clear_and_keep_requests_isolated",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::empty_request_nonce_store_fails_closed_for_configured_nonce_policies",
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
   "conformance/fixtures/csp.json#csp-nonces-valid-and-invalid",
 ]
@@ -369,10 +375,12 @@ tests = [
 [[ability]]
 id = "csp.reporting"
 upstream = "CSP report-to and report-uri directives"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Rejects non-ASCII bytes, control bytes, whitespace, and directive separators in report-to and report-uri entries."
 tests = [
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::csp",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::rejects_separator_and_whitespace_injection_in_csp_tokens",
   "conformance/fixtures/csp.json#csp-boolean-and-reporting-directives",
   "conformance/fixtures/csp.json#csp-full-section-ordering",
 ]
@@ -470,18 +478,21 @@ tests = [
 [[ability]]
 id = "reporting.endpoints"
 upstream = "config('secure-headers.reporting') -> Reporting-Endpoints header"
-status = "covered"
+status = "diverged"
 core = true
+reason = "Validates endpoint names as lowercase RFC 8941 keys and requires printable ASCII URLs without quotes, backslashes, or whitespace."
 tests = [
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
+  "crates/laravel-rust-secure-headers-core/tests/security.rs::quoted_headers_reject_bad_names_and_unsafe_quoted_values",
   "conformance/fixtures/headers.json#headers-reporting-endpoints",
 ]
 
 [[ability]]
 id = "nel.policy"
 upstream = "config('secure-headers.nel') -> NEL JSON header with snake_case keys and preserved zero fractions"
-status = "covered"
+status = "diverged"
 core = false
+reason = "Rejects control bytes, non-finite or out-of-range sampling fractions, and normalized ('-' to '_') key collisions with built-in or earlier NEL fields."
 tests = [
   "crates/laravel-rust-secure-headers-core/tests/conformance.rs::headers",
   "crates/laravel-rust-secure-headers-core/tests/security.rs::nel_preserves_sparse_key_order_and_php_json_escaping",

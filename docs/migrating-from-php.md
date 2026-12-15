@@ -65,12 +65,18 @@ let _app = Application::configure()
 | Ability | Rust behavior |
 | --- | --- |
 | `headers.ordering_and_filtering` | All string headers preserve explicit `"0"` values. Use an empty string or `None` to omit a header. |
+| `headers.from_file` | Loads JSON configuration files, requires a regular file opened non-blockingly on Unix, and caps reads at 1 MiB (`MAX_CONFIG_FILE_BYTES`). |
 | `headers.send` | Apply the ordered map from `SecureHeaders::headers()` or `headers_with_nonces()` to your response, or use `SecureHeadersMiddleware`. |
 | `header.x_xss_protection` | Setting `x-xss-protection` to `"0"` emits `X-XSS-Protection: 0`. |
+| `csp.none_short_circuit` | Validates all directive fields (rejecting control bytes, non-ASCII, separators, and malformed nonces or hashes) even when `none` is true. |
+| `csp.schemes` | Rejects non-ASCII, control bytes, and separators in schemes, and deduplicates identical colon-normalized schemes in first-seen order. |
 | `csp.hashes` | Unknown algorithms and malformed or non-canonical base64 fail with `InvalidHeaderValue`. Use `sha256`, `sha384`, or `sha512` with canonical base64. Identical hashes are deduplicated. |
-| `csp.nonces` | Malformed or non-canonical base64 fails with `InvalidHeaderValue`. Identical nonces are deduplicated. |
+| `csp.nonces` | Malformed or non-canonical base64 fails with `InvalidHeaderValue`. In `SecureHeaders`, an empty request store fails closed rather than dropping configured static nonces. Identical nonces are deduplicated. |
 | `csp.allow` | Raw sources reject single quotes, non-ASCII bytes, and directive separators. Use typed fields for keywords, hashes, and nonces. Identical normalized sources are deduplicated. |
 | `csp.trusted_types` | Use `*` or a policy name made of ASCII letters, digits, and `#=_/@.%-`. Set `none` and `allow-duplicates` through their flags. |
+| `csp.reporting` | Rejects non-ASCII bytes, control bytes, whitespace, and directive separators in `report-to` and `report-uri` entries. |
+| `reporting.endpoints` | Endpoint names must be lowercase RFC 8941 keys, and URLs must be printable ASCII without quotes, backslashes, or whitespace. |
+| `nel.policy` | Rejects control bytes, out-of-range or non-finite sampling fractions, and normalized (`-` to `_`) key collisions with built-in or earlier fields. |
 | `provider.publish_config` | Set a typed section, supply a JSON file via `SECURE_HEADERS_CONFIG_FILE`, or set environment overrides. |
 | `provider.lumen_support` | Register `SecureHeadersServiceProvider` on `Application::configure()`. |
 
