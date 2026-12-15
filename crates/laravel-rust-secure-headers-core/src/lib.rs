@@ -21,7 +21,7 @@ mod nonce;
 mod validation;
 
 use std::fmt::Write as _;
-use std::{fs, io, path::Path};
+use std::path::Path;
 
 use indexmap::IndexMap;
 use validation::{header_text, invalid, key, no_spaces, quoted};
@@ -67,30 +67,12 @@ impl SecureHeaders {
 
     /// Build a serializer from a JSON representation of PHP's configuration array.
     pub fn from_json_str(input: &str) -> Result<Self, SecureHeadersError> {
-        Self::from_json_bytes(input.as_bytes())
+        SecureHeadersConfig::from_json_str(input).map(Self::new)
     }
 
     /// Load a JSON configuration file, equivalent to PHP `SecureHeaders::fromFile`.
     pub fn from_file(path: impl AsRef<Path>) -> Result<Self, SecureHeadersError> {
-        let path = path.as_ref();
-        let data = fs::read(path).map_err(|source| {
-            if source.kind() == io::ErrorKind::NotFound {
-                SecureHeadersError::ConfigFileNotFound { path: path.into() }
-            } else {
-                SecureHeadersError::ConfigIo {
-                    path: path.into(),
-                    source,
-                }
-            }
-        })?;
-        Self::from_json_bytes(&data)
-    }
-
-    fn from_json_bytes(input: &[u8]) -> Result<Self, SecureHeadersError> {
-        serde_json::from_slice(input)
-            .and_then(config::decode_object)
-            .map(Self::new)
-            .map_err(|source| SecureHeadersError::ConfigParse { source })
+        SecureHeadersConfig::from_file(path).map(Self::new)
     }
 
     /// Borrow the PHP `SecureHeaders::nonce` equivalent scoped to this serializer.

@@ -1,3 +1,5 @@
+use std::{fs, io, path::Path};
+
 use indexmap::IndexMap;
 use serde::de::DeserializeOwned;
 use serde::{Deserialize, Deserializer, Serialize};
@@ -93,6 +95,46 @@ impl Default for SecureHeadersConfig {
 }
 
 impl SecureHeadersConfig {
+    /// Decode the configuration array passed to PHP `SecureHeaders::__construct`.
+    ///
+    /// ```
+    /// use laravel_rust_secure_headers_core::SecureHeadersConfig;
+    /// let config = SecureHeadersConfig::from_json_str(r#"{"server":"Example"}"#)?;
+    /// assert_eq!(config.server.as_deref(), Some("Example"));
+    /// # Ok::<(), laravel_rust_secure_headers_core::SecureHeadersError>(())
+    /// ```
+    pub fn from_json_str(input: &str) -> Result<Self, SecureHeadersError> {
+        Self::from_json_bytes(input.as_bytes())
+    }
+
+    /// Load the configuration used by PHP `SecureHeaders::fromFile` from JSON.
+    ///
+    /// ```no_run
+    /// use laravel_rust_secure_headers_core::SecureHeadersConfig;
+    /// let config = SecureHeadersConfig::from_file("secure-headers.json")?;
+    /// # Ok::<(), laravel_rust_secure_headers_core::SecureHeadersError>(())
+    /// ```
+    pub fn from_file(path: impl AsRef<Path>) -> Result<Self, SecureHeadersError> {
+        let path = path.as_ref();
+        let data = fs::read(path).map_err(|source| {
+            if source.kind() == io::ErrorKind::NotFound {
+                SecureHeadersError::ConfigFileNotFound { path: path.into() }
+            } else {
+                SecureHeadersError::ConfigIo {
+                    path: path.into(),
+                    source,
+                }
+            }
+        })?;
+        Self::from_json_bytes(&data)
+    }
+
+    fn from_json_bytes(input: &[u8]) -> Result<Self, SecureHeadersError> {
+        serde_json::from_slice(input)
+            .and_then(decode_object)
+            .map_err(|source| SecureHeadersError::ConfigParse { source })
+    }
+
     /// Start with the same empty configuration as PHP `new SecureHeaders([])`.
     pub fn empty() -> Self {
         Self {

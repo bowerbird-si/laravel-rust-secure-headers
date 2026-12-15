@@ -27,7 +27,7 @@ count = 78
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-15
 
 # ---------------------------------------------------------------------------
@@ -514,14 +514,25 @@ tests = [
 [[ability]]
 id = "middleware.apply_headers"
 upstream = "SecureHeadersMiddleware runs the downstream handler, applies generated headers to the response, and preserves unrelated headers"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-secure-headers/tests/middleware.rs::default_headers_match_php_fixture",
+  "crates/laravel-rust-secure-headers/tests/middleware.rs::download_preserves_unrelated_headers_and_respects_replacement_mode",
+  "crates/laravel-rust-secure-headers/tests/middleware.rs::request_extension_and_helpers_share_a_fixed_nonce_store",
+  "crates/laravel-rust-secure-headers/tests/middleware.rs::concurrent_requests_keep_their_nonces_isolated",
+]
 
 [[ability]]
 id = "provider.register_and_boot"
 upstream = "SecureHeadersServiceProvider registers secure-headers configuration and services"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-secure-headers/tests/middleware.rs::default_headers_match_php_fixture",
+  "crates/laravel-rust-secure-headers/tests/middleware.rs::provider_loads_json_and_environment_overrides",
+  "crates/laravel-rust-secure-headers/tests/middleware.rs::provider_rejects_invalid_configuration_at_boot",
+]
 
 [[ability]]
 id = "provider.publish_config"
@@ -546,5 +557,12 @@ tests = [
 [[ability]]
 id = "views.csp_nonce_helper"
 upstream = "Global csp_nonce() helper exposes per-request CSP nonces inside templates and views"
-status = "planned"
+status = "covered"
 core = true
+tests = [
+  "crates/laravel-rust-secure-headers/tests/views.rs::blade_provider_renders_nonce_in_middleware",
+  "crates/laravel-rust-secure-headers/tests/views.rs::minijinja_provider_renders_nonce_in_middleware",
+  "crates/laravel-rust-secure-headers/tests/views.rs::blade_helper_checks_target_arity_type_and_scope",
+  "crates/laravel-rust-secure-headers/tests/views.rs::minijinja_helper_checks_target_arity_type_and_scope",
+  "crates/laravel-rust-secure-headers/tests/middleware.rs::nonce_helpers_require_a_request_scope",
+]
