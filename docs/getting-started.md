@@ -14,7 +14,7 @@ Add the adapter crate to `Cargo.toml`:
 ```toml
 [dependencies]
 laravel-rust = { version = "0.3", default-features = false }
-laravel-rust-secure-headers = { git = "https://github.com/bowerbird-si/laravel-rust-secure-headers" }
+laravel-rust-secure-headers = "0.1"
 ```
 
 Enable an optional template feature when you want the `csp_nonce()` view helper:

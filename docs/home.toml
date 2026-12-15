@@ -1,6 +1,6 @@
 tagline = "Rust port of bepsvpt/secure-headers: HTTP security headers and Laravel middleware with per-request CSP nonces."
 lead = "Serializes Content-Security-Policy, HSTS, Permissions-Policy, Referrer-Policy, COOP/COEP/CORP, Clear-Site-Data, Reporting-Endpoints, NEL, Expect-CT, and X-* headers. Includes 128-bit request-scoped nonces for Oxblade and MiniJinja views and a framework-free core crate."
-install = "cargo add --git https://github.com/bowerbird-si/laravel-rust-secure-headers laravel-rust-secure-headers"
+install = "cargo add laravel-rust-secure-headers@0.1"
 
 [[feature]]
 title = "PHP conformance fixtures"
