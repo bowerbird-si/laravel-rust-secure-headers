@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-secure-headers-conformance",
+    "description": "The PHP oracle for laravel-rust-secure-headers's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "bepsvpt/secure-headers": "9.1.1"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
