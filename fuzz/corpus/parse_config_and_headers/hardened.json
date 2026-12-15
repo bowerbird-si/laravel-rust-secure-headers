@@ -1,0 +1,1 @@
+{"server":"ExampleEdge","hsts":{"enable":true,"max-age":31536000,"include-sub-domains":true,"preload":true},"csp":{"enable":true,"default-src":{"none":true},"script-src":{"self":true,"strict-dynamic":true}}}

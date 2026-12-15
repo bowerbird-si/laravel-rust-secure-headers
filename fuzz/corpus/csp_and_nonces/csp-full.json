@@ -1,0 +1,1 @@
+{"csp":{"enable":true,"script-src":{"self":true,"nonces":["Mzk3Nzg4MTcwMiw2MjQ3MTQ3OTk="],"hashes":{"sha256":["eAhF1Kdccp0BTXM6nMW7SYBdV0c3fZwzcC177TQ692g="]},"allow":["https://cdn.example.com"]},"sandbox":{"enable":true,"allow-scripts":true},"trusted-types":{"enable":true,"policies":["default"]}}}

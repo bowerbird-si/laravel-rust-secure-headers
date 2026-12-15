@@ -1,0 +1,1 @@
+{"server":"bad\r\nX-Injected: 1","reporting":{"a":"https://example.test/\"bad"},"nel":{"enable":true,"report-to":"nel","failure-fraction":2.0}}

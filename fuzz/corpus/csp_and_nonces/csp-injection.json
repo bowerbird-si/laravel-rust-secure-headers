@@ -1,0 +1,1 @@
+{"csp":{"enable":true,"script-src":{"allow":["https://example.com; object-src *"],"schemes":["https\r\n"]}}}

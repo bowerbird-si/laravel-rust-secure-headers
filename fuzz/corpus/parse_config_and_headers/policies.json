@@ -1,0 +1,1 @@
+{"permissions-policy":{"enable":true,"camera":{"self":true,"origins":["https://example.com","http://^_^.example.com"]}},"expect-ct":{"enable":true,"max-age":-1,"enforce":true,"report-uri":"https://ct.example.test/report"},"clear-site-data":{"enable":true,"all":true}}

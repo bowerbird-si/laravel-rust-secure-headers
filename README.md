@@ -78,7 +78,7 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
 ## Differences from PHP
 
 - PHP's process-global `SecureHeaders::send()` has no Rust HTTP equivalent. Use `SecureHeaders::headers()` or the middleware to apply headers to a response.
-- An explicit `X-XSS-Protection: 0` is emitted. PHP drops `"0"` when it filters out empty values.
+- Setting `x-xss-protection` to `"0"` emits `X-XSS-Protection: 0`; only an empty string (`""`) or `None` omits the header.
 - Configure the adapter through its typed section, JSON, or environment variables. PHP uses `vendor:publish` to install a PHP configuration file.
 - The provider supports Laravel for Rust. PHP has a separate boot path for Lumen.
 
@@ -98,7 +98,7 @@ Enable the `minijinja` or `oxblade` crate feature to use `csp_nonce()` in that t
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-39 tests · 78 PHP fixtures (counted by `kit readme`)
+42 tests · 78 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

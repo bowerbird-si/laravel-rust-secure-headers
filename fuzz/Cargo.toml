@@ -1,0 +1,26 @@
+[package]
+name = "laravel-rust-secure-headers-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+laravel-rust-secure-headers-core = { path = "../crates/laravel-rust-secure-headers-core" }
+
+[[bin]]
+name = "parse_config_and_headers"
+path = "fuzz_targets/parse_config_and_headers.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "csp_and_nonces"
+path = "fuzz_targets/csp_and_nonces.rs"
+test = false
+doc = false
+bench = false
