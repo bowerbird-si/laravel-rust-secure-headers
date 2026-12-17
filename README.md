@@ -13,8 +13,8 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
-laravel-rust = { version = "0.3", default-features = false }
-laravel-rust-secure-headers = "0.1"
+laravel-rust = { version = "0.4", default-features = false }
+laravel-rust-secure-headers = "0.2"
 ```
 
 ```rust
@@ -58,7 +58,7 @@ fn main() -> Result<(), SecureHeadersError> {
 
 The same program is [`crates/laravel-rust-secure-headers/examples/quickstart.rs`](https://github.com/bowerbird-si/laravel-rust-secure-headers/blob/main/crates/laravel-rust-secure-headers/examples/quickstart.rs);
 CI builds and runs it. The example prints an HSTS policy and shows how to configure a Laravel route.
-Add the adapter alongside `laravel-rust` 0.3 in your application, and use the provider and middleware in your existing app builder.
+Add the adapter alongside `laravel-rust` 0.4 in your application, and use the provider and middleware in your existing app builder.
 
 ## PHP parity
 
@@ -101,7 +101,7 @@ Enable the `minijinja` or `oxblade` crate feature to use `csp_nonce()` in that t
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-secure-headers` | `laravel-rust` 0.3 | 0.3.0 | 0.3.0 | 1.99 |
+| `laravel-rust-secure-headers` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
 | `laravel-rust-secure-headers-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 

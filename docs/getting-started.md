@@ -5,7 +5,7 @@ Install `laravel-rust-secure-headers`, register its service provider, and attach
 ## Prerequisites
 
 - Rust 1.99 or newer (edition 2024)
-- A `laravel-rust` 0.3 application (or use `laravel-rust-secure-headers-core` directly without the framework)
+- A `laravel-rust` 0.4 application (or use `laravel-rust-secure-headers-core` directly without the framework)
 
 ## Installation
 
@@ -13,8 +13,8 @@ Add the adapter crate to `Cargo.toml`:
 
 ```toml
 [dependencies]
-laravel-rust = { version = "0.3", default-features = false }
-laravel-rust-secure-headers = "0.1"
+laravel-rust = { version = "0.4", default-features = false }
+laravel-rust-secure-headers = "0.2"
 ```
 
 Enable an optional template feature when you want the `csp_nonce()` view helper:

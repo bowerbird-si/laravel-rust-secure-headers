@@ -20,10 +20,10 @@ minijinja = ["laravel-rust/minijinja"]
 oxblade = ["dep:oxblade", "dep:oxblade-laravel"]
 
 [dependencies]
-laravel-rust = { version = "0.3", default-features = false }
-laravel-rust-secure-headers-core = { version = "0.1.0", path = "../laravel-rust-secure-headers-core" }
-oxblade = { version = "0.6", optional = true }
-oxblade-laravel = { version = "0.6", optional = true }
+laravel-rust = { version = "0.4", default-features = false }
+laravel-rust-secure-headers-core = { version = "0.2.0", path = "../laravel-rust-secure-headers-core" }
+oxblade = { version = "0.7", optional = true }
+oxblade-laravel = { version = "0.7", optional = true }
 thiserror = "2"
 tokio = { version = "1", default-features = false, features = ["rt"] }
 
