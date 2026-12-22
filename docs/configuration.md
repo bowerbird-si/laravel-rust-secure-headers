@@ -27,7 +27,7 @@ Configure headers in Rust code, load them from a JSON file matching the PHP key 
 | `SECURE_HEADERS_X_FRAME_OPTIONS` | `x_frame_options` | unset | Override `X-Frame-Options` header value |
 | `SECURE_HEADERS_REFERRER_POLICY` | `referrer_policy` | unset | Override `Referrer-Policy` header value |
 
-> **Empty environment values:** `laravel-rust` 0.3 treats an empty environment variable (`KEY=`) as unset. To omit a header that has a non-empty default (such as `X-Frame-Options` or `X-Download-Options`), set it to `""` or `null` in JSON or `None` in Rust code rather than setting an empty environment variable.
+> **Empty environment values:** `laravel-rust` treats an empty environment variable (`KEY=`) as unset. To omit a header that has a non-empty default (such as `X-Frame-Options` or `X-Download-Options`), set it to `""` or `null` in JSON or `None` in Rust code rather than setting an empty environment variable.
 
 ## JSON configuration format
 

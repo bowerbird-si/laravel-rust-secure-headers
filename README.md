@@ -1,7 +1,7 @@
 # laravel-rust-secure-headers
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-secure-headers/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-secure-headers/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-secure-headers?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-secure-headers) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-secure-headers?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-secure-headers) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%2078%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-rust-secure-headers/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-rust-secure-headers/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![crates.io](https://img.shields.io/crates/v/laravel-rust-secure-headers?style=flat&logo=rust&label=crates.io)](https://crates.io/crates/laravel-rust-secure-headers) [![docs.rs](https://img.shields.io/docsrs/laravel-rust-secure-headers?style=flat&logo=docsdotrs&label=docs.rs)](https://docs.rs/laravel-rust-secure-headers) [![PHP parity: full](https://img.shields.io/badge/parity-full%20%C2%B7%2078%20fixtures-brightgreen?style=flat&logo=php)](#php-parity) [![MSRV 1.99](https://img.shields.io/badge/MSRV-1.99-blue?style=flat&logo=rust)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
 Rust port of [`bepsvpt/secure-headers`](https://github.com/bepsvpt/secure-headers): HTTP security headers and Laravel middleware.
@@ -13,8 +13,8 @@ that PHP itself generates.
 
 ```toml
 [dependencies]
-laravel-rust = { version = "0.4", default-features = false }
-laravel-rust-secure-headers = "0.2"
+laravel-rust = { version = "0.5", default-features = false }
+laravel-rust-secure-headers = "0.3"
 ```
 
 ```rust
@@ -58,7 +58,7 @@ fn main() -> Result<(), SecureHeadersError> {
 
 The same program is [`crates/laravel-rust-secure-headers/examples/quickstart.rs`](https://github.com/bowerbird-si/laravel-rust-secure-headers/blob/main/crates/laravel-rust-secure-headers/examples/quickstart.rs);
 CI builds and runs it. The example prints an HSTS policy and shows how to configure a Laravel route.
-Add the adapter alongside `laravel-rust` 0.4 in your application, and use the provider and middleware in your existing app builder.
+Add the adapter alongside `laravel-rust` 0.5 in your application, and use the provider and middleware in your existing app builder.
 
 ## PHP parity
 
@@ -101,7 +101,7 @@ Enable the `minijinja` or `oxblade` crate feature to use `csp_nonce()` in that t
 <!-- kit:compatibility -->
 | Crate | Framework | Lowest supported | Latest tested | MSRV |
 | --- | --- | --- | --- | --- |
-| `laravel-rust-secure-headers` | `laravel-rust` 0.4 | 0.4.0 | 0.4.0 | 1.99 |
+| `laravel-rust-secure-headers` | `laravel-rust` 0.5 | 0.5.0 | 0.5.0 | 1.99 |
 | `laravel-rust-secure-headers-core` | none | — | — | 1.99 |
 <!-- /kit:compatibility -->
 

@@ -51,7 +51,7 @@ Diagnose and fix common errors from `SecureHeadersError`, `AdapterError`, middle
 
 **Symptom:** Setting `SECURE_HEADERS_X_FRAME_OPTIONS=` in `.env` still emits `X-Frame-Options: sameorigin`.
 
-**Cause:** `laravel-rust` 0.3 treats empty environment variables as unset, so `SecureHeadersSection::x_frame_options` stays `None` and falls back to the base configuration.
+**Cause:** `laravel-rust` treats empty environment variables as unset, so `SecureHeadersSection::x_frame_options` stays `None` and falls back to the base configuration.
 
 **Fix:** Omit the header by setting `"x-frame-options": ""` (or `null`) in your JSON config file, or set `section.headers.x_frame_options = None;` in Rust code.
 

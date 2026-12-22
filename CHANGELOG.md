@@ -6,6 +6,48 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-22
+
+Requires `oxblade` 0.8 (was 0.7) and `laravel-rust` 0.5 (was 0.4).
+
+### Changed
+
+- **Breaking:** requires `oxblade` 0.8 (was 0.7) and `laravel-rust` 0.5 (was 0.4).
+
+### Added
+
+- A Discord community badge, a "Questions and help" contact in the issue chooser and `SUPPORT.md`.
+
+### Fixed
+
+- The install commands and requirement lines in the README and the guides name the current versions. The
+  getting-started guide installs the `oxblade` feature from crates.io instead of git, and the notes on
+  empty environment variables no longer name an old framework version.
+
+### Migration from 0.2
+
+Update your dependencies in `Cargo.toml`.
+
+Before:
+
+```toml
+[dependencies]
+oxblade = "0.7"
+laravel-rust = "0.4"
+laravel-rust-secure-headers = "0.2"
+```
+
+After:
+
+```toml
+[dependencies]
+oxblade = "0.8"
+laravel-rust = "0.5"
+laravel-rust-secure-headers = "0.3"
+```
+
+If you use only `laravel-rust-secure-headers-core`, update it to `"0.3"`. The core crate remains independent of Laravel.
+
 ## [0.2.0] - 2026-12-17
 
 Requires `oxblade` 0.7 (was 0.6) and `laravel-rust` 0.4 (was 0.3).
